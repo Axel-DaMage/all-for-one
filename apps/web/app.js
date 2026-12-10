@@ -1,3 +1,150 @@
+const PROJECT_REF = "ibfdpfvumlhrgbaayjqi";
+const PROJECT_URL = `https://${PROJECT_REF}.supabase.co`;
+const REPO_URL = "https://github.com/Axel-DaMage/all-for-one";
+const VAULT_PATH =
+  "/home/d4mag3/Documents/notas/ObsidianNotes/Sinc/all-for-one";
+
+const HANDOFF = {
+  es: `# HANDOFF — all-for-one · instalación automatizada
+
+> Handoff autocontenido para cualquier agente (Devin, CLI, web). Ejecuta la instalación completa sin preguntas: lee contexto, instala skills/MCPs, genera AGENTS.md, verifica smoke y reporta en Obsidian.
+
+## 0. Sesión
+- session_id: <elige-un-id-corto>
+- Modo: turbo · local-first · sin PRs durante hackathon
+- Commits atómicos locales; acciones administrativas/destructivas requieren la palabra clave \`Procede\`.
+
+## 1. Contexto del repo
+- Proyecto: \`all-for-one\` — installer y control plane local-first para entornos de agentes IA.
+- Repo remoto: ${REPO_URL}
+- Monorepo npm workspaces: \`packages/{core,cli,hermes}\`, \`apps/web\` estático, \`supabase/\` (migrations + seed), \`ops/scripts\`.
+- Requisitos: Node.js >= 20, bash, python3 (solo para servir la web). Sin dependencias externas.
+- Al entrar: lee \`AGENTS.md\` y \`TRIGGER_ALL_FOR_ONE.md\` en la raíz antes de escribir código.
+
+## 2. Objetivos
+1. Dejar el entorno instalado y verificado end-to-end.
+2. Instalar/auditar skills y MCPs requeridos (nunca instalar sin auditoría).
+3. Generar/verificar \`AGENTS.md\` del proyecto destino.
+4. Ejecutar smoke completo y reportar en Obsidian.
+
+## 3. Supabase (sin secretos)
+- project_ref: \`${PROJECT_REF}\` · org \`builder-day\` · region \`sa-east-1\`
+- URL: ${PROJECT_URL}
+- Frontend/CLI usan solo anon key vía env local; \`service_role\` jamás en frontend.
+- NUNCA commitear: \`.env*\`, \`.devin/mcp_config.local.json\`, tokens ni keys. Sin credenciales, trabaja con mocks.
+
+## 4. Archivos a crear/verificar
+- \`AGENTS.md\`, \`TRIGGER_ALL_FOR_ONE.md\` (raíz)
+- \`supabase/migrations/*.sql\`, \`supabase/seed/seed.sql\`, \`supabase/config.toml\`
+- \`.devin/skills/supabase/SKILL.md\` (skill ya auditada)
+- \`.devin/mcp_config.local.json\` (LOCAL ONLY — fuera de git)
+- \`packages/core/index.js\`, \`packages/core/skill-mcp-installer.js\`
+- \`packages/cli/bin.js\`, \`packages/hermes/{index.js,auto_benchmark_models.js,curated_models.json}\`
+- \`ops/scripts/{smoke.sh,build-web.sh}\`
+- \`apps/web/{index.html,styles.css,app.js}\`
+
+## 5. Pasos de instalación
+1. Abre el repo y lee \`AGENTS.md\` + \`TRIGGER_ALL_FOR_ONE.md\`.
+2. Skills: audita cada skill antes de instalar (inventario de archivos, patrones peligrosos, prompt injection, dominios externos, source_repo). Instala solo si veredicto CLEAN, en \`.devin/skills/\`. La skill \`supabase\` ya está auditada.
+3. MCPs: configura \`.devin/mcp_config.local.json\` en scope local con el MCP de Supabase apuntando al project_ref de arriba. No commitear.
+4. Ejecuta el installer: \`node packages/cli/bin.js install --yes\` (equivale a \`npm run cli -- install --yes\`). Detecta target, modo, providers y tooling automáticamente.
+5. AGENTS.md: el installer usa \`generateAgentsMd\` de \`packages/core\`; verifica que \`AGENTS.md\` exista, describa reglas del proyecto y quede actualizado.
+6. Smoke: \`npm run smoke\` y \`node --check apps/web/app.js\`.
+7. Web: \`npm run build:web\` → \`npm run web\` → \`curl -sI http://localhost:4173\` debe responder 200.
+
+## 6. Verificación (definition of done)
+- [ ] \`npm run smoke\` → \`[smoke] ALL OK\`
+- [ ] \`node --check apps/web/app.js\` sin errores
+- [ ] \`public/\` generado por \`build:web\`
+- [ ] \`AGENTS.md\` presente y coherente con el proyecto
+- [ ] Ningún secreto en git (\`.env*\`, \`mcp_config.local.json\` fuera del índice)
+
+## 7. Reporte en Obsidian
+- Vault canónico: \`${VAULT_PATH}\` (si no existe en esta máquina, crea la estructura equivalente y repórtalo).
+- Crea \`agents/<session_id>.md\` con el resumen de tu sesión.
+- Append-only en \`30_FEED.md\` tras cada micro-tarea:
+
+\`\`\`md
+## [YYYY-MM-DD HH:mm] sesion=<id> etapa=<n> estado=<done|blocked|progress>
+- Hecho:
+- Siguiente:
+- Bloqueos:
+- Archivos tocados:
+\`\`\`
+
+- Bloqueo real → márcalo \`BLOQUEANTE\` en \`20_PREGUNTAS.md\` y repórtalo.
+`,
+  en: `# HANDOFF — all-for-one · automated install
+
+> Self-contained handoff for any agent (Devin, CLI, web). Runs the full install with zero questions: read context, install skills/MCPs, generate AGENTS.md, verify smoke, report in Obsidian.
+
+## 0. Session
+- session_id: <pick-a-short-id>
+- Mode: turbo · local-first · no PRs during hackathon
+- Atomic local commits; administrative/destructive actions require the keyword \`Procede\`.
+
+## 1. Repo context
+- Project: \`all-for-one\` — local-first installer and control plane for AI agent environments.
+- Remote repo: ${REPO_URL}
+- npm workspaces monorepo: \`packages/{core,cli,hermes}\`, static \`apps/web\`, \`supabase/\` (migrations + seed), \`ops/scripts\`.
+- Requirements: Node.js >= 20, bash, python3 (only to serve the web). No external dependencies.
+- On entry: read \`AGENTS.md\` and \`TRIGGER_ALL_FOR_ONE.md\` at the root before writing code.
+
+## 2. Objectives
+1. Leave the environment installed and verified end-to-end.
+2. Install/audit required skills and MCPs (never install without audit).
+3. Generate/verify the target project's \`AGENTS.md\`.
+4. Run the full smoke suite and report in Obsidian.
+
+## 3. Supabase (no secrets)
+- project_ref: \`${PROJECT_REF}\` · org \`builder-day\` · region \`sa-east-1\`
+- URL: ${PROJECT_URL}
+- Frontend/CLI use only the anon key via local env; \`service_role\` never in the frontend.
+- NEVER commit: \`.env*\`, \`.devin/mcp_config.local.json\`, tokens or keys. Without credentials, work with mocks.
+
+## 4. Files to create/verify
+- \`AGENTS.md\`, \`TRIGGER_ALL_FOR_ONE.md\` (root)
+- \`supabase/migrations/*.sql\`, \`supabase/seed/seed.sql\`, \`supabase/config.toml\`
+- \`.devin/skills/supabase/SKILL.md\` (already audited skill)
+- \`.devin/mcp_config.local.json\` (LOCAL ONLY — keep out of git)
+- \`packages/core/index.js\`, \`packages/core/skill-mcp-installer.js\`
+- \`packages/cli/bin.js\`, \`packages/hermes/{index.js,auto_benchmark_models.js,curated_models.json}\`
+- \`ops/scripts/{smoke.sh,build-web.sh}\`
+- \`apps/web/{index.html,styles.css,app.js}\`
+
+## 5. Install steps
+1. Open the repo and read \`AGENTS.md\` + \`TRIGGER_ALL_FOR_ONE.md\`.
+2. Skills: audit every skill before installing (file inventory, dangerous patterns, prompt injection, external domains, source_repo). Install only on CLEAN verdict, into \`.devin/skills/\`. The \`supabase\` skill is already audited.
+3. MCPs: configure \`.devin/mcp_config.local.json\` in local scope with the Supabase MCP pointing at the project_ref above. Do not commit.
+4. Run the installer: \`node packages/cli/bin.js install --yes\` (same as \`npm run cli -- install --yes\`). It auto-detects target, mode, providers and tooling.
+5. AGENTS.md: the installer uses \`generateAgentsMd\` from \`packages/core\`; verify \`AGENTS.md\` exists, describes project rules and stays current.
+6. Smoke: \`npm run smoke\` and \`node --check apps/web/app.js\`.
+7. Web: \`npm run build:web\` → \`npm run web\` → \`curl -sI http://localhost:4173\` must return 200.
+
+## 6. Verification (definition of done)
+- [ ] \`npm run smoke\` → \`[smoke] ALL OK\`
+- [ ] \`node --check apps/web/app.js\` clean
+- [ ] \`public/\` generated by \`build:web\`
+- [ ] \`AGENTS.md\` present and coherent with the project
+- [ ] No secrets in git (\`.env*\`, \`mcp_config.local.json\` out of the index)
+
+## 7. Obsidian report
+- Canonical vault: \`${VAULT_PATH}\` (if missing on this machine, create the equivalent structure and report it).
+- Create \`agents/<session_id>.md\` with your session summary.
+- Append-only entry in \`30_FEED.md\` after each micro-task:
+
+\`\`\`md
+## [YYYY-MM-DD HH:mm] sesion=<id> etapa=<n> estado=<done|blocked|progress>
+- Hecho:
+- Siguiente:
+- Bloqueos:
+- Archivos tocados:
+\`\`\`
+
+- Real blocker → mark it \`BLOQUEANTE\` in \`20_PREGUNTAS.md\` and report it.
+`,
+};
+
 const root = document.documentElement;
 const toggle = document.querySelector("#theme-toggle");
 const savedTheme = localStorage.getItem("afo-theme");
@@ -28,6 +175,8 @@ const I18N = {
     "nav.install": "Instalar",
     "nav.agents": "Agentes",
     "nav.metrics": "Métricas",
+    "nav.global": "Global",
+    "hero.title": "Automatiza el futuro",
     "hero.eyebrow": "local-first · supabase · agent infrastructure",
     "hero.copy":
       "Un installer y control plane para dejar cualquier CLI, app de IA, Gem, web o provider custom listo para trabajar con agentes autónomos.",
@@ -41,9 +190,29 @@ const I18N = {
     "install.cardTitle": "Installer preview",
     "install.cardCopy":
       "Un solo botón. El agente detecta target, modo, providers y tooling automáticamente.",
-    "install.button": "Instalar automáticamente",
-    "install.outputTitle": "Plan generado",
-    "install.outputHint": "Pulsa el botón para generar el plan local.",
+    "install.button": "Generar handoff de instalación",
+    "install.outputTitle": "Handoff generado",
+    "install.outputHint":
+      "Pulsa el botón para generar el handoff Markdown. Pégalo a cualquier agente (Devin, CLI, web) para instalar all-for-one.",
+    "aria.handoffActions": "Acciones del handoff",
+    "handoff.copy": "Copiar Markdown",
+    "handoff.download": "Descargar .md",
+    "handoff.ready": "Handoff generado. Cópialo o descárgalo.",
+    "handoff.copied": "Copiado al portapapeles.",
+    "handoff.copyFail":
+      "No se pudo copiar automáticamente; selecciona el texto del handoff.",
+    "handoff.downloaded": "Descargado all-for-one-handoff.md",
+    "demo.eyebrow": "demo visible",
+    "demo.title": "Lo que instala, se ve.",
+    "demo.desc": "Artefactos reales que el agente genera o actualiza en el repo.",
+    "demo.tree.title": "Entorno instalado",
+    "demo.tree.body": "Skills, MCPs y memoria operativa quedan listos en carpetas predecibles.",
+    "demo.gitignore.title": "Secretos fuera de git",
+    "demo.gitignore.body": "Actualiza .gitignore para que tokens y estado local nunca se publiquen.",
+    "demo.standard.title": "Estandarización agente",
+    "demo.standard.body": "Convierte cualquier repo en un workspace operable por agentes.",
+    "demo.healing.title": "Diagnóstico + ranking",
+    "demo.healing.body": "Self-healing y selección de modelos con telemetría opt-in.",
     "agents.eyebrow": "agent operating system",
     "agents.title": "Todo lo invisible, automatizado.",
     "card.specs.title": "Specs primero",
@@ -71,6 +240,7 @@ const I18N = {
     "metric.mcps": "MCPs activos",
     "metric.latency": "latencia mediana (ms)",
     "chart.caption": "Model ranking: low → medium → high → max lightning.",
+    "metrics.cta": "Ver métricas globales mock",
     "footer.copy":
       "GPL-3.0 · construido para agentes, humanos y sistemas que se recuperan solos.",
   },
@@ -89,6 +259,8 @@ const I18N = {
     "nav.install": "Install",
     "nav.agents": "Agents",
     "nav.metrics": "Metrics",
+    "nav.global": "Global",
+    "hero.title": "Automate the future",
     "hero.eyebrow": "local-first · supabase · agent infrastructure",
     "hero.copy":
       "An installer and control plane to get any CLI, AI app, Gem, web or custom provider ready to work with autonomous agents.",
@@ -102,9 +274,29 @@ const I18N = {
     "install.cardTitle": "Installer preview",
     "install.cardCopy":
       "One button. The agent detects target, mode, providers and tooling automatically.",
-    "install.button": "Install automatically",
-    "install.outputTitle": "Generated plan",
-    "install.outputHint": "Press the button to generate the local plan.",
+    "install.button": "Generate install handoff",
+    "install.outputTitle": "Generated handoff",
+    "install.outputHint":
+      "Press the button to generate the Markdown handoff. Paste it into any agent (Devin, CLI, web) to install all-for-one.",
+    "aria.handoffActions": "Handoff actions",
+    "handoff.copy": "Copy Markdown",
+    "handoff.download": "Download .md",
+    "handoff.ready": "Handoff generated. Copy it or download it.",
+    "handoff.copied": "Copied to clipboard.",
+    "handoff.copyFail":
+      "Could not copy automatically; select the handoff text manually.",
+    "handoff.downloaded": "Downloaded all-for-one-handoff.md",
+    "demo.eyebrow": "visible demo",
+    "demo.title": "What it installs is visible.",
+    "demo.desc": "Real artifacts the agent generates or updates in the repo.",
+    "demo.tree.title": "Installed environment",
+    "demo.tree.body": "Skills, MCPs and operating memory land in predictable folders.",
+    "demo.gitignore.title": "Secrets out of git",
+    "demo.gitignore.body": "Updates .gitignore so tokens and local state are never published.",
+    "demo.standard.title": "Agent standardization",
+    "demo.standard.body": "Turns any repo into a workspace operable by agents.",
+    "demo.healing.title": "Diagnostics + ranking",
+    "demo.healing.body": "Self-healing and model selection with opt-in telemetry.",
     "agents.eyebrow": "agent operating system",
     "agents.title": "Everything invisible, automated.",
     "card.specs.title": "Specs first",
@@ -132,6 +324,7 @@ const I18N = {
     "metric.mcps": "MCPs active",
     "metric.latency": "ms median latency",
     "chart.caption": "Model ranking: low → medium → high → max lightning.",
+    "metrics.cta": "View mock global metrics",
     "footer.copy":
       "GPL-3.0 · built for agents, humans and systems that heal themselves.",
   },
@@ -140,6 +333,25 @@ const I18N = {
 const savedLang = localStorage.getItem("afo-lang");
 let currentLang = I18N[savedLang] ? savedLang : "es";
 const langToggle = document.querySelector("#lang-toggle");
+
+const installButton = document.querySelector("#install-auto");
+const copyButton = document.querySelector("#copy-handoff");
+const downloadButton = document.querySelector("#download-handoff");
+const output = document.querySelector("#plan-output code");
+const handoffStatus = document.querySelector("#handoff-status");
+
+let currentHandoff = "";
+const t = (key) => (I18N[currentLang] || I18N.es)[key] || key;
+const setStatus = (key) => {
+  if (handoffStatus) handoffStatus.textContent = key ? t(key) : "";
+};
+const renderHandoff = () => {
+  currentHandoff = HANDOFF[currentLang] || HANDOFF.es;
+  if (output) {
+    output.textContent = currentHandoff;
+    output.removeAttribute("data-i18n");
+  }
+};
 
 const applyLang = (lang) => {
   const dict = I18N[lang] || I18N.es;
@@ -157,6 +369,7 @@ const applyLang = (lang) => {
   if (metaDescription && dict["meta.description"]) {
     metaDescription.setAttribute("content", dict["meta.description"]);
   }
+  if (currentHandoff) renderHandoff();
   localStorage.setItem("afo-lang", currentLang);
 };
 
@@ -166,19 +379,50 @@ langToggle?.addEventListener("click", () => {
 
 applyLang(currentLang);
 
-const installButton = document.querySelector("#install-auto");
-const output = document.querySelector("#plan-output code");
-
 installButton?.addEventListener("click", () => {
-  output.textContent = [
-    "target: auto",
-    "mode: turbo",
-    "telemetry: opt-in",
-    "providers: auto",
-    "skills/mcps: auto-audit",
-    "procede: enabled",
-  ].join("\n");
-  output.removeAttribute("data-i18n");
+  renderHandoff();
+  copyButton?.removeAttribute("disabled");
+  downloadButton?.removeAttribute("disabled");
+  setStatus("handoff.ready");
+});
+
+copyButton?.addEventListener("click", async () => {
+  if (!currentHandoff) return;
+  try {
+    await navigator.clipboard.writeText(currentHandoff);
+    setStatus("handoff.copied");
+  } catch {
+    try {
+      const area = document.createElement("textarea");
+      area.value = currentHandoff;
+      area.setAttribute("readonly", "");
+      area.style.position = "absolute";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+      setStatus("handoff.copied");
+    } catch {
+      setStatus("handoff.copyFail");
+    }
+  }
+});
+
+downloadButton?.addEventListener("click", () => {
+  if (!currentHandoff) return;
+  const blob = new Blob([currentHandoff], {
+    type: "text/markdown;charset=utf-8",
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "all-for-one-handoff.md";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  setStatus("handoff.downloaded");
 });
 
 const metrics = document.querySelectorAll(".metric-value");

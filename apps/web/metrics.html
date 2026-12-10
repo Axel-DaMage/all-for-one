@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="all-for-one · métricas globales mock: modelos, proveedores, países y tokens. Datos demo, agregados anonimizados y opt-in."
+    />
+    <title>all-for-one · metrics</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230039a6'/%3E%3Cpath d='M18 42 32 14l14 28H18z' fill='%23fff'/%3E%3Ccircle cx='32' cy='38' r='5' fill='%23d52b1e'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single&family=Fira+Code:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      .page-head {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+        text-align: center;
+      }
+      .page-title {
+        font-size: clamp(3rem, 10vw, 7rem);
+      }
+      .lead {
+        max-width: 640px;
+        margin: 1.2rem auto 0;
+        color: var(--muted);
+      }
+      .badge {
+        display: inline-block;
+        margin-top: 1.2rem;
+        padding: 0.25rem 0.7rem;
+        border: 1px solid var(--red);
+        color: var(--red);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      .chart-list {
+        display: grid;
+        gap: 0.9rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .chart-row {
+        display: grid;
+        grid-template-columns: minmax(8rem, 14rem) minmax(6rem, 1fr) auto;
+        gap: 1rem;
+        align-items: center;
+      }
+      .chart-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .chart-track {
+        display: block;
+        height: 18px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+      }
+      .chart-fill {
+        display: block;
+        width: var(--w, 0%);
+        height: 100%;
+      }
+      .chart-fill.tone-fg {
+        background: var(--fg);
+      }
+      .chart-fill.tone-blue {
+        background: var(--blue);
+      }
+      .chart-fill.tone-red {
+        background: var(--red);
+      }
+      .chart-num {
+        min-width: 6ch;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+      .token-bars .chart-track {
+        height: 26px;
+      }
+      .token-bars .chart-name {
+        font-weight: 700;
+      }
+      .table-card {
+        overflow-x: auto;
+      }
+      .stat-table {
+        width: 100%;
+        font-size: 0.9rem;
+        border-collapse: collapse;
+      }
+      .stat-table th,
+      .stat-table td {
+        padding: 0.6rem 0.8rem;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+      }
+      .stat-table th {
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .stat-table td.num {
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+      .share-cell {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+      .share-pct {
+        min-width: 5ch;
+        font-variant-numeric: tabular-nums;
+      }
+      .share-cell .chart-track {
+        flex: 1 1 6rem;
+        height: 12px;
+      }
+      .privacy-note {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        max-width: 720px;
+        margin-inline: auto;
+      }
+      .privacy-note .icon {
+        flex: 0 0 auto;
+        margin-bottom: 0;
+      }
+      @media (max-width: 640px) {
+        .chart-row {
+          grid-template-columns: 1fr;
+          gap: 0.35rem;
+        }
+        .chart-num {
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido" data-i18n="skip.link"
+      >Saltar al contenido</a
+    >
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <nav
+        class="nav container"
+        aria-label="Principal"
+        data-i18n-aria="aria.nav"
+      >
+        <a
+          class="brand"
+          href="/"
+          aria-label="all-for-one inicio"
+          data-i18n-aria="aria.brand"
+        >
+          <span class="brand-mark">◆</span> all-for-one
+        </a>
+        <div class="nav-links">
+          <a href="/" data-i18n="nav.back">← Volver</a>
+          <a href="https://github.com/Axel-DaMage/all-for-one" rel="noreferrer"
+            >GitHub</a
+          >
+          <button
+            id="lang-toggle"
+            class="theme-toggle lang-toggle"
+            type="button"
+            aria-label="Cambiar a inglés"
+            data-i18n-aria="aria.lang"
+          >
+            ES/EN
+          </button>
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Invertir modo blanco y negro"
+            data-i18n-aria="aria.theme"
+            aria-pressed="false"
+          >
+            <span aria-hidden="true">◐</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <section class="page-head container">
+        <p class="eyebrow" data-i18n="head.eyebrow">
+          métricas globales · supabase
+        </p>
+        <h1 class="page-title">metrics</h1>
+        <p><span class="badge" data-i18n="badge">mock · datos demo</span></p>
+        <p class="lead" data-i18n="head.copy">
+          Vista agregada del uso de all-for-one: modelos, proveedores, países y
+          tokens. Todos los valores son ficticios mientras el pipeline real de
+          telemetría se conecta a Supabase.
+        </p>
+      </section>
+
+      <section class="ocean" aria-hidden="true">
+        <div class="birds"><span>⌁</span><span>⌁</span><span>⌁</span></div>
+        <div class="rocks"><span></span><span></span><span></span></div>
+        <div class="wave wave-a"></div>
+        <div class="wave wave-b"></div>
+        <div class="wave wave-c"></div>
+      </section>
+
+      <section id="tokens" class="section container">
+        <div class="section-heading compact">
+          <p class="eyebrow" data-i18n="tokens.eyebrow">tokens</p>
+          <h2 data-i18n="tokens.title">Consumo y ahorro teórico.</h2>
+        </div>
+        <div
+          class="metrics-grid"
+          aria-label="Indicadores globales"
+          data-i18n-aria="aria.kpiGrid"
+        >
+          <article class="metric">
+            <span
+              class="metric-value"
+              data-value="482400000"
+              data-format="compact"
+              >0</span
+            ><span class="metric-label" data-i18n="kpi.consumed"
+              >tokens consumidos</span
+            >
+          </article>
+          <article class="metric">
+            <span
+              class="metric-value"
+              data-value="1238000000"
+              data-format="compact"
+              >0</span
+            ><span class="metric-label" data-i18n="kpi.saved"
+              >tokens ahorrados (teórico)</span
+            >
+          </article>
+          <article class="metric">
+            <span class="metric-value" data-value="5020">0</span
+            ><span class="metric-label" data-i18n="kpi.runs">ejecuciones</span>
+          </article>
+          <article class="metric">
+            <span class="metric-value" data-value="9">0</span
+            ><span class="metric-label" data-i18n="kpi.countries">países</span>
+          </article>
+        </div>
+        <div class="card chart-card token-card">
+          <ul class="chart-list token-bars">
+            <li class="chart-row">
+              <span class="chart-name" data-i18n="token.consumed"
+                >consumidos</span
+              >
+              <span class="chart-track" aria-hidden="true"
+                ><span
+                  class="chart-fill tone-blue"
+                  style="--w: 39%"
+                ></span
+              ></span>
+              <span class="chart-num" id="tokens-consumed-num">0</span>
+            </li>
+            <li class="chart-row">
+              <span class="chart-name" data-i18n="token.saved"
+                >ahorrados (teórico)</span
+              >
+              <span class="chart-track" aria-hidden="true"
+                ><span
+                  class="chart-fill tone-red"
+                  style="--w: 100%"
+                ></span
+              ></span>
+              <span class="chart-num" id="tokens-saved-num">0</span>
+            </li>
+          </ul>
+          <p data-i18n="tokens.caption">
+            Ahorro teórico: tokens evitados al enrutar cada tarea al modelo más
+            barato que cumple el score mínimo.
+          </p>
+        </div>
+      </section>
+
+      <section id="models" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="models.eyebrow">ranking</p>
+          <h2 data-i18n="models.title">Modelos más usados.</h2>
+        </div>
+        <div class="card">
+          <ul
+            class="chart-list"
+            id="chart-models"
+            aria-label="Modelos más usados por ejecuciones"
+            data-i18n-aria="aria.modelsChart"
+          ></ul>
+        </div>
+      </section>
+
+      <section id="providers" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="providers.eyebrow">routing</p>
+          <h2 data-i18n="providers.title">Proveedores más usados.</h2>
+        </div>
+        <div class="card">
+          <ul
+            class="chart-list"
+            id="chart-providers"
+            aria-label="Proveedores más usados por ejecuciones"
+            data-i18n-aria="aria.providersChart"
+          ></ul>
+        </div>
+      </section>
+
+      <section id="countries" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="countries.eyebrow">geo</p>
+          <h2 data-i18n="countries.title">Países.</h2>
+        </div>
+        <div class="card table-card">
+          <table class="stat-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="table.country">país</th>
+                <th scope="col" data-i18n="table.runs">ejecuciones</th>
+                <th scope="col" data-i18n="table.share">share</th>
+              </tr>
+            </thead>
+            <tbody id="table-countries"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section container" aria-label="Nota de privacidad">
+        <aside class="card privacy-note">
+          <span class="icon" aria-hidden="true">▣</span>
+          <div>
+            <h3 data-i18n="privacy.title">Privacidad primero</h3>
+            <p data-i18n="privacy.copy">
+              Toda la telemetría es opt-in y solo se publican agregados
+              anonimizados: nunca prompts, secretos ni datos personales. Esta
+              página muestra datos de demostración.
+            </p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <p data-i18n="footer.copy">
+        GPL-3.0 · demo data · agregados anonimizados opt-in.
+      </p>
+      <p><a href="/" data-i18n="footer.back">← Volver a all-for-one</a></p>
+    </footer>
+
+    <script type="module" src="./metrics.js"></script>
+  </body>
+</html>

@@ -183,6 +183,26 @@ h3 {
   border-color: var(--red);
   color: var(--white);
 }
+.button[disabled] {
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.button[disabled]:hover {
+  background: var(--bg);
+  color: var(--muted);
+}
+.handoff-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.handoff-status {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--blue);
+}
 
 .terminal-card,
 .card {
@@ -272,6 +292,218 @@ code {
   --wc: var(--blue);
   --dur: 10s;
 }
+.wave-d {
+  --step: 96px;
+  --crenel: 18px;
+  --hgt: 150px;
+  --wc: color-mix(in srgb, var(--blue) 12%, var(--bg));
+  --dur: 34s;
+}
+
+/* --- Pixel sun (light) / pixel moon (dark), box-shadow grid --- */
+.sun {
+  position: absolute;
+  top: 18px;
+  right: 12%;
+  z-index: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--red);
+  box-shadow:
+    12px 0 0 var(--red),
+    -12px 0 0 var(--red),
+    24px 0 0 var(--red),
+    -24px 0 0 var(--red),
+    0 12px 0 var(--red),
+    0 -12px 0 var(--red),
+    0 24px 0 var(--red),
+    0 -24px 0 var(--red),
+    12px 12px 0 var(--red),
+    -12px 12px 0 var(--red),
+    12px -12px 0 var(--red),
+    -12px -12px 0 var(--red);
+  animation: sun-pulse 9s steps(4) infinite;
+}
+.moon {
+  display: none;
+  position: absolute;
+  top: 22px;
+  right: 14%;
+  z-index: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--fg);
+  box-shadow:
+    10px 0 0 var(--fg),
+    -10px 0 0 var(--fg),
+    20px 0 0 var(--fg),
+    -20px 0 0 var(--fg),
+    0 10px 0 var(--fg),
+    0 -10px 0 var(--fg),
+    0 20px 0 var(--fg),
+    0 -20px 0 var(--fg),
+    10px 10px 0 var(--fg),
+    -10px 10px 0 var(--fg),
+    10px -10px 0 var(--fg),
+    -10px -10px 0 var(--fg),
+    /* carve a pixel crescent with bg-colored blocks */
+    14px -6px 0 var(--bg),
+    22px 6px 0 var(--bg),
+    6px -16px 0 var(--bg),
+    4px 16px 0 var(--bg);
+  animation: moon-drift 12s ease-in-out infinite;
+}
+html[data-theme="dark"] .sun {
+  display: none;
+}
+html[data-theme="dark"] .moon {
+  display: block;
+}
+
+/* --- Stepped rectangular clouds --- */
+.clouds span {
+  position: absolute;
+  z-index: 0;
+  top: 34px;
+  left: 0;
+  width: 64px;
+  height: 14px;
+  background: var(--line);
+  box-shadow:
+    14px -12px 0 var(--line),
+    -18px -8px 0 var(--line);
+  animation: cloud-drift var(--cdur, 60s) linear infinite;
+  animation-delay: var(--cdel, 0s);
+}
+.clouds span:nth-child(2) {
+  top: 58px;
+  width: 44px;
+  height: 12px;
+  box-shadow:
+    10px -10px 0 var(--line),
+    -14px -6px 0 var(--line);
+  --cdur: 80s;
+  --cdel: -30s;
+}
+.clouds span:nth-child(3) {
+  top: 16px;
+  width: 36px;
+  height: 10px;
+  box-shadow:
+    8px -8px 0 var(--line),
+    -10px -6px 0 var(--line);
+  --cdur: 95s;
+  --cdel: -64s;
+}
+
+/* --- Tiny pixel island (distant silhouette) --- */
+.island {
+  position: absolute;
+  z-index: 1;
+  left: 30%;
+  bottom: 96px;
+  width: 72px;
+  height: 10px;
+  background: var(--fg);
+  opacity: 0.55;
+  box-shadow:
+    18px -10px 0 var(--fg),
+    34px -10px 0 var(--fg),
+    52px -10px 0 var(--fg),
+    /* palm: trunk + canopy blocks */
+    30px -22px 0 var(--fg),
+    22px -30px 0 var(--fg),
+    30px -30px 0 var(--fg),
+    38px -30px 0 var(--fg),
+    46px -26px 0 var(--fg),
+    14px -26px 0 var(--fg);
+}
+
+/* --- Boat: hull + mast + stepped sail, drifting and bobbing --- */
+.boat {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  bottom: 88px;
+  animation: boat-sail 52s linear infinite;
+}
+.boat-inner {
+  position: relative;
+  width: 64px;
+  height: 44px;
+  animation: boat-bob 4.5s ease-in-out infinite;
+}
+.boat-hull {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 56px;
+  height: 12px;
+  background: var(--fg);
+  box-shadow:
+    8px -6px 0 var(--fg),
+    48px -6px 0 var(--fg);
+}
+.boat-mast {
+  position: absolute;
+  bottom: 12px;
+  left: 28px;
+  width: 4px;
+  height: 30px;
+  background: var(--fg);
+}
+.boat-sail {
+  position: absolute;
+  bottom: 16px;
+  left: 34px;
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+  box-shadow:
+    0 -8px 0 var(--red),
+    8px -8px 0 var(--red),
+    0 -16px 0 var(--red),
+    8px -16px 0 var(--red),
+    16px -16px 0 var(--red);
+}
+
+/* --- Subtle floating particles --- */
+.particles span {
+  position: absolute;
+  z-index: 2;
+  bottom: 30px;
+  color: var(--muted);
+  font-size: 1.3rem;
+  animation: particle-float var(--pdur, 7s) ease-in-out infinite;
+  animation-delay: var(--pdel, 0s);
+}
+.particles span:nth-child(1) {
+  left: 18%;
+  --pdur: 6s;
+}
+.particles span:nth-child(2) {
+  left: 38%;
+  bottom: 52px;
+  --pdur: 8s;
+  --pdel: -2s;
+}
+.particles span:nth-child(3) {
+  left: 58%;
+  --pdur: 7s;
+  --pdel: -4s;
+}
+.particles span:nth-child(4) {
+  left: 72%;
+  bottom: 44px;
+  --pdur: 9s;
+  --pdel: -1s;
+}
+.particles span:nth-child(5) {
+  left: 88%;
+  --pdur: 6.5s;
+  --pdel: -3s;
+}
+
 .rocks span {
   position: absolute;
   z-index: 2;
@@ -395,6 +627,10 @@ select {
 }
 .output-card pre {
   white-space: pre-wrap;
+  max-height: 440px;
+  overflow: auto;
+  font-size: 0.82rem;
+  line-height: 1.5;
 }
 
 .metrics-grid {
@@ -462,6 +698,84 @@ select {
   }
   to {
     transform: translateX(0);
+  }
+}
+@keyframes sun-pulse {
+  50% {
+    transform: scale(1.08);
+  }
+}
+@keyframes moon-drift {
+  50% {
+    transform: translateX(-18px) translateY(6px);
+  }
+}
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-15vw);
+  }
+  to {
+    transform: translateX(110vw);
+  }
+}
+@keyframes boat-sail {
+  from {
+    transform: translateX(-10vw);
+  }
+  to {
+    transform: translateX(115vw);
+  }
+}
+@keyframes boat-bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes particle-float {
+  50% {
+    transform: translateY(-14px);
+    opacity: 0.35;
+  }
+}
+
+.product-tag {
+  margin: 0 0 0.5rem;
+  color: var(--red);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  max-width: 1100px;
+  text-transform: uppercase;
+}
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.demo-card {
+  min-height: 100%;
+}
+.mini-demo {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  white-space: pre;
+}
+.mini-demo.diff {
+  color: var(--blue);
+}
+.global-link {
+  margin-top: 1.25rem;
+}
+@media (max-width: 820px) {
+  .demo-grid {
+    grid-template-columns: 1fr;
   }
 }
 

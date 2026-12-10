@@ -44,6 +44,7 @@
           <a href="#install" data-i18n="nav.install">Instalar</a>
           <a href="#agentes" data-i18n="nav.agents">Agentes</a>
           <a href="#metrics" data-i18n="nav.metrics">Métricas</a>
+          <a href="./metrics.html" data-i18n="nav.global">Global</a>
           <a href="https://github.com/Axel-DaMage/all-for-one" rel="noreferrer"
             >GitHub</a
           >
@@ -75,7 +76,8 @@
         <p class="eyebrow" data-i18n="hero.eyebrow">
           local-first · supabase · agent infrastructure
         </p>
-        <h1>all-for-one</h1>
+        <p class="product-tag">all-for-one</p>
+        <h1 data-i18n="hero.title">Automatiza el futuro</h1>
         <p class="hero-copy" data-i18n="hero.copy">
           Un installer y control plane para dejar cualquier CLI, app de IA, Gem,
           web o provider custom listo para trabajar con agentes autónomos.
@@ -110,7 +112,21 @@
       </section>
 
       <section class="ocean" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="moon"></div>
+        <div class="clouds"><span></span><span></span><span></span></div>
+        <div class="island"></div>
+        <div class="boat">
+          <div class="boat-inner">
+            <span class="boat-sail"></span><span class="boat-mast"></span
+            ><span class="boat-hull"></span>
+          </div>
+        </div>
         <div class="birds"><span>⌁</span><span>⌁</span><span>⌁</span></div>
+        <div class="particles">
+          <span>·</span><span>·</span><span>·</span><span>·</span><span>·</span>
+        </div>
+        <div class="wave wave-d"></div>
         <div class="rocks"><span></span><span></span><span></span></div>
         <div class="wave wave-a"></div>
         <div class="wave wave-b"></div>
@@ -143,15 +159,95 @@
               type="button"
               data-i18n="install.button"
             >
-              Instalar automáticamente
+              Generar handoff de instalación
             </button>
+            <div
+              class="handoff-actions"
+              aria-label="Acciones del handoff"
+              data-i18n-aria="aria.handoffActions"
+            >
+              <button
+                id="copy-handoff"
+                class="button"
+                type="button"
+                data-i18n="handoff.copy"
+                disabled
+              >
+                Copiar Markdown
+              </button>
+              <button
+                id="download-handoff"
+                class="button"
+                type="button"
+                data-i18n="handoff.download"
+                disabled
+              >
+                Descargar .md
+              </button>
+            </div>
+            <p
+              id="handoff-status"
+              class="handoff-status"
+              role="status"
+            ></p>
           </div>
           <div class="card output-card" aria-live="polite">
-            <h3 data-i18n="install.outputTitle">Plan generado</h3>
+            <h3 data-i18n="install.outputTitle">Handoff generado</h3>
             <pre
               id="plan-output"
-            ><code data-i18n="install.outputHint">Pulsa el botón para generar el plan local.</code></pre>
+            ><code data-i18n="install.outputHint">Pulsa el botón para generar el handoff Markdown.</code></pre>
           </div>
+        </div>
+      </section>
+
+      <section id="demo" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="demo.eyebrow">demo visible</p>
+          <h2 data-i18n="demo.title">Lo que instala, se ve.</h2>
+          <p data-i18n="demo.desc">
+            Artefactos reales que el agente genera o actualiza en el repo.
+          </p>
+        </div>
+        <div class="demo-grid">
+          <article class="card demo-card">
+            <h3 data-i18n="demo.tree.title">Entorno instalado</h3>
+            <pre class="mini-demo"><code>repo/
+├─ AGENTS.md
+├─ HANDOFF.md
+├─ .devin/
+│  ├─ skills/supabase/
+│  └─ mcp_config.local.json
+└─ .all-for-one/
+   └─ telemetry-outbox.jsonl</code></pre>
+            <p data-i18n="demo.tree.body">Skills, MCPs y memoria operativa quedan listos en carpetas predecibles.</p>
+          </article>
+          <article class="card demo-card">
+            <h3 data-i18n="demo.gitignore.title">Secretos fuera de git</h3>
+            <pre class="mini-demo diff"><code>+ .env*
++ .devin/mcp_config.local.json
++ .all-for-one/
++ node_modules/
++ public/</code></pre>
+            <p data-i18n="demo.gitignore.body">Actualiza .gitignore para que tokens y estado local nunca se publiquen.</p>
+          </article>
+          <article class="card demo-card">
+            <h3 data-i18n="demo.standard.title">Estandarización agente</h3>
+            <pre class="mini-demo"><code>✓ AGENTS.md generado
+✓ TRIGGER_ALL_FOR_ONE.md
+✓ Procede gate: enabled
+✓ commits: atomic/local
+✓ reporte: Obsidian feed</code></pre>
+            <p data-i18n="demo.standard.body">Convierte cualquier repo en un workspace operable por agentes.</p>
+          </article>
+          <article class="card demo-card">
+            <h3 data-i18n="demo.healing.title">Diagnóstico + ranking</h3>
+            <pre class="mini-demo"><code>$ all-for-one doctor
+✓ node 22 · ✓ git · ✓ ports
+$ all-for-one benchmark --mock
+1. lightning-medium  820ms
+2. lightning-low     640ms</code></pre>
+            <p data-i18n="demo.healing.body">Self-healing y selección de modelos con telemetría opt-in.</p>
+          </article>
         </div>
       </section>
 
@@ -265,6 +361,7 @@
           <p data-i18n="chart.caption">
             Model ranking: low → medium → high → max lightning.
           </p>
+          <a class="button global-link" href="./metrics.html" data-i18n="metrics.cta">Ver métricas globales mock</a>
         </div>
       </section>
     </main>
