@@ -111,17 +111,19 @@ function safeReadJSON(file) {
 }
 
 function which(cmd) {
-  try {
-    return (
-      execFileSync("sh", ["-c", `command -v ${cmd}`], {
-        encoding: "utf8",
-        stdio: ["ignore", "pipe", "ignore"],
-        timeout: 5000,
-      }).trim() || null
-    );
-  } catch {
-    return null;
+  const name = String(cmd ?? "");
+  if (!/^[A-Za-z0-9._-]+$/.test(name)) return null;
+  for (const dir of (process.env.PATH ?? "").split(path.delimiter)) {
+    if (!dir) continue;
+    const candidate = path.join(dir, name);
+    try {
+      fs.accessSync(candidate, fs.constants.X_OK);
+      return candidate;
+    } catch {
+      /* keep scanning PATH */
+    }
   }
+  return null;
 }
 
 function listDirs(dir) {
@@ -511,13 +513,15 @@ export function createTelemetryEmitter({ installation, optIn = false } = {}) {
     },
     // Rows ready for `supabase.from("events").insert(rows)`.
     toRows() {
-      return buffer.map(({ id, installation_id, event_type, payload, created_at }) => ({
-        id,
-        installation_id,
-        event_type,
-        payload,
-        created_at,
-      }));
+      return buffer.map(
+        ({ id, installation_id, event_type, payload, created_at }) => ({
+          id,
+          installation_id,
+          event_type,
+          payload,
+          created_at,
+        }),
+      );
     },
   };
 }

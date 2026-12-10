@@ -143,14 +143,30 @@ export function checkDisk(dir = process.cwd(), minFreePct = 5) {
     : ok("disk", `${usePct}% used on ${dir}`);
 }
 
+function whichCommand(cmd) {
+  const name = String(cmd ?? "");
+  if (!/^[A-Za-z0-9._-]+$/.test(name)) return null;
+  for (const dir of (process.env.PATH ?? "").split(path.delimiter)) {
+    if (!dir) continue;
+    const candidate = path.join(dir, name);
+    try {
+      fs.accessSync(candidate, fs.constants.X_OK);
+      return candidate;
+    } catch {
+      /* keep scanning PATH */
+    }
+  }
+  return null;
+}
+
 export function checkCommands(cmds = ["node", "git"]) {
   return cmds.map((c) => {
-    const found = sh("sh", ["-c", `command -v ${c}`]);
+    const found = whichCommand(c);
     return found
       ? ok(`cmd:${c}`, found)
       : fail(
           `cmd:${c}`,
-          "not on PATH",
+          "not on PATH or invalid command name",
           `install ${c} via your package manager`,
         );
   });

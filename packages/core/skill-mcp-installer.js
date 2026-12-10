@@ -114,7 +114,11 @@ const SECRET_RES = [
   { re: /\bsk-ant-[A-Za-z0-9_-]{20,}/, kind: "Anthropic API key" },
   { re: /\bAKIA[0-9A-Z]{16}\b/, kind: "AWS access key id" },
   { re: /\bxox[baprs]-[A-Za-z0-9-]{10,}/, kind: "Slack token" },
-  { re: /\bsbp_[a-f0-9]{40}\b/, kind: "Supabase service token" },
+  { re: /\bsbp_[A-Za-z0-9]{20,}\b/, kind: "Supabase access token" },
+  {
+    re: /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/,
+    kind: "JWT-format Supabase/API key",
+  },
 ];
 
 export function scanForSecrets(text) {

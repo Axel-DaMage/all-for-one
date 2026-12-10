@@ -99,7 +99,7 @@ Commands:
   help        This message
 
 Flags:
-  -y, --yes          Accept defaults, no prompts (also auto when non-TTY)
+  -y, --yes          Accept defaults, no prompts (never unlocks Procede-gated admin steps)
   --json             Machine-readable output
   --target=<t>       ${TARGETS.join("|")}
   --autonomy=<m>     ${AUTONOMY_MODES.join("|")}
@@ -108,6 +108,7 @@ Flags:
   --no-skills        Skip skill/MCP install step
   --online           Allow registry network access for skill install
   --write-agents     Write generated AGENTS.md to target root (asks or needs -y)
+  --procede          Explicitly unlock Procede-gated admin steps in non-interactive runs
   --ports=1,2        Ports to check in doctor
   --processes=a,b    Process name regexes to check in doctor
   --logs=a,b         Log files to tail-check in doctor
@@ -195,9 +196,14 @@ async function cmdInstall(flags, rl) {
     (s) =>
       s.requiresProcede || (s.command && requiresProcede(s.command).required),
   );
-  if (spec.procedePolicy && !nonInteractive(flags)) {
-    if (!(await confirmProcede(rl, gated)))
+  if (spec.procedePolicy && gated.length) {
+    if (nonInteractive(flags)) {
+      // --yes only accepts defaults; it must never silently unlock admin work.
+      // Automation can intentionally pass --procede after a human-approved plan.
+      if (!flags.procede) gated.forEach((s) => (s.status = "skipped"));
+    } else if (!(await confirmProcede(rl, gated))) {
       gated.forEach((s) => (s.status = "skipped"));
+    }
   }
 
   console.log("\nApplying plan:");
@@ -271,9 +277,7 @@ async function cmdInstall(flags, rl) {
       );
       const n = appendTelemetryOutbox(outbox, [
         { table: "installations", row: emitter.installation },
-        ...emitter
-          .toRows()
-          .map((row) => ({ table: "events", row })),
+        ...emitter.toRows().map((row) => ({ table: "events", row })),
       ]);
       console.log(`  + ${stepDef.title} — ${n} row(s) -> ${outbox}`);
       if (flags.verbose)
