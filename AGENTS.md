@@ -5,6 +5,8 @@
 ## 0. Fuente de verdad y coordinación multi-sesión
 
 - Proyecto local: `/home/d4mag3/Documents/Repos/supabase-builder-day`
+- Repo remoto: `https://github.com/Axel-DaMage/all-for-one`
+- Supabase: `all-for-one`, project_ref `ibfdpfvumlhrgbaayjqi`, org `builder-day`, region `sa-east-1`
 - Vault Obsidian activo: `/home/d4mag3/Documents/notas/ObsidianNotes/Sinc/all-for-one`
 - Archivo padre: `/home/d4mag3/Documents/notas/ObsidianNotes/Sinc/all-for-one/00_PADRE.md`
 - Trigger de entrada para nuevas sesiones: `/home/d4mag3/Documents/Repos/supabase-builder-day/TRIGGER_ALL_FOR_ONE.md`

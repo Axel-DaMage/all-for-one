@@ -1,0 +1,20 @@
+{
+  "name": "all-for-one",
+  "version": "0.1.0",
+  "description": "Local-first installer and control plane for AI agent environments",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "cli": "node packages/cli/bin.js",
+    "smoke": "bash ops/scripts/smoke.sh",
+    "build:web": "bash ops/scripts/build-web.sh",
+    "web": "python3 -m http.server 4173 --directory apps/web"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

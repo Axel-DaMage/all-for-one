@@ -16,3 +16,5 @@ coverage/
 .tmp/
 tmp/
 .DS_Store
+.playwright-mcp/
+public/
