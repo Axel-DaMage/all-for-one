@@ -1,0 +1,11 @@
+{
+  "name": "@all-for-one/hermes",
+  "version": "0.1.0",
+  "description": "Self-healing doctor checks, curated models and benchmark ranking for all-for-one.",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "exports": {
+    ".": "./index.js",
+    "./auto_benchmark": "./auto_benchmark_models.js"
+  }
+}

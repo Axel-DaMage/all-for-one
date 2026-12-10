@@ -1,0 +1,10 @@
+{
+  "name": "@all-for-one/cli",
+  "version": "0.1.0",
+  "description": "Terminal installer/doctor/benchmark entry point for all-for-one.",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "bin": {
+    "all-for-one": "./bin.js"
+  }
+}

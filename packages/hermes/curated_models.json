@@ -1,0 +1,102 @@
+{
+  "updatedAt": "2025-12-10",
+  "note": "Curated active models for all-for-one. Ratings are 1-5. Costs are approximate USD per 1M tokens and drift constantly — re-benchmark before trusting them in production.",
+  "models": [
+    {
+      "id": "swe-2",
+      "provider": "cognition",
+      "label": "SWE-2 (Devin)",
+      "speed": 4,
+      "quality": 5,
+      "cost": { "in": 0, "out": 0, "unit": "subscription" },
+      "context": null,
+      "tags": ["agentic", "coding"],
+      "notes": "Agentic coding model behind Devin; billed via Cognition plans, not per token.",
+      "active": true
+    },
+    {
+      "id": "claude-opus-4.5",
+      "provider": "anthropic",
+      "label": "Claude Opus 4.5",
+      "speed": 3,
+      "quality": 5,
+      "cost": { "in": 5, "out": 25 },
+      "context": 200000,
+      "tags": ["reasoning", "agentic", "coding"],
+      "notes": "Top quality tier; best for complex agentic work, slower and pricier.",
+      "active": true
+    },
+    {
+      "id": "claude-sonnet-4.5",
+      "provider": "anthropic",
+      "label": "Claude Sonnet 4.5",
+      "speed": 4,
+      "quality": 4,
+      "cost": { "in": 3, "out": 15 },
+      "context": 200000,
+      "tags": ["balanced", "coding"],
+      "notes": "Best quality/latency balance for most agent loops.",
+      "active": true
+    },
+    {
+      "id": "claude-haiku-4.5",
+      "provider": "anthropic",
+      "label": "Claude Haiku 4.5",
+      "speed": 5,
+      "quality": 3,
+      "cost": { "in": 1, "out": 5 },
+      "context": 200000,
+      "tags": ["fast", "cheap"],
+      "notes": "Fast subagent/triage tier; use for fan-out tasks where depth is not needed.",
+      "active": true
+    },
+    {
+      "id": "gpt-5.1",
+      "provider": "openai",
+      "label": "GPT-5.1",
+      "speed": 4,
+      "quality": 5,
+      "cost": { "in": 1.25, "out": 10 },
+      "context": 400000,
+      "tags": ["reasoning", "coding"],
+      "notes": "Frontier reasoning model; strong on long-context refactors.",
+      "active": true
+    },
+    {
+      "id": "gpt-5.1-codex-mini",
+      "provider": "openai",
+      "label": "GPT-5.1 Codex Mini",
+      "speed": 5,
+      "quality": 3,
+      "cost": { "in": 0.25, "out": 2 },
+      "context": 400000,
+      "tags": ["fast", "cheap", "coding"],
+      "notes": "Budget coding tier for high-volume subagent tasks.",
+      "active": true
+    },
+    {
+      "id": "gemini-3-pro",
+      "provider": "google",
+      "label": "Gemini 3 Pro",
+      "speed": 4,
+      "quality": 5,
+      "cost": { "in": 2, "out": 12 },
+      "context": 1000000,
+      "tags": ["reasoning", "long-context", "multimodal"],
+      "notes": "1M context; best when the whole repo must fit in one prompt.",
+      "active": true
+    },
+    {
+      "id": "gemini-2.5-flash",
+      "provider": "google",
+      "label": "Gemini 2.5 Flash",
+      "speed": 5,
+      "quality": 3,
+      "cost": { "in": 0.3, "out": 2.5 },
+      "context": 1000000,
+      "tags": ["fast", "cheap", "long-context"],
+      "notes": "Cheapest long-context option; good for bulk analysis and grepping-by-model.",
+      "active": true
+    }
+  ]
+}

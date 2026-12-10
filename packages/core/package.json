@@ -1,0 +1,11 @@
+{
+  "name": "@all-for-one/core",
+  "version": "0.1.0",
+  "description": "Spec/planner primitives, target detection, telemetry events and Procede policy for all-for-one.",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "exports": {
+    ".": "./index.js",
+    "./skill-mcp-installer": "./skill-mcp-installer.js"
+  }
+}
