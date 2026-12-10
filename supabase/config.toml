@@ -7,3 +7,9 @@ project_id = "all-for-one"
 [db.seed]
 enabled = true
 sql_paths = ["./seed/seed.sql"]
+
+# install-handoff is a public, anonymous receiver for install metadata:
+# the endpoint accepts only non-sensitive fields and performs all writes via
+# the service-role-only RPC record_install_handoff, so no caller JWT is needed.
+[functions.install-handoff]
+verify_jwt = false
