@@ -17,6 +17,7 @@ import {
   createTelemetryEmitter,
   detectTarget,
   generateAgentsMd,
+  generateHandoffMd,
   generateInstallPlan,
   installationRecord,
   requiresProcede,
@@ -33,12 +34,25 @@ import {
 // Flags
 // ---------------------------------------------------------------------------
 
+// Flags that accept a space-separated value in addition to --flag=value.
+const VALUE_FLAGS = new Set(["out"]);
+
 function parseFlags(argv) {
   const flags = { _: [] };
-  for (const a of argv) {
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
     if (a.startsWith("--")) {
       const [k, v] = a.slice(2).split("=");
-      flags[k] = v ?? true;
+      if (
+        v === undefined &&
+        VALUE_FLAGS.has(k) &&
+        argv[i + 1] !== undefined &&
+        !argv[i + 1].startsWith("-")
+      ) {
+        flags[k] = argv[++i];
+      } else {
+        flags[k] = v ?? true;
+      }
     } else if (a === "-y") flags.yes = true;
     else flags._.push(a);
   }
@@ -96,6 +110,7 @@ Commands:
   plan        Show the install plan without applying (safe, read-only)
   doctor      Diagnose environment: commands, ports, processes, logs, memory, disk
   benchmark   Rank curated models (mock mode by default, deterministic/offline)
+  handoff     Emit an actionable Markdown brief for the next agent session
   help        This message
 
 Flags:
@@ -114,6 +129,7 @@ Flags:
   --logs=a,b         Log files to tail-check in doctor
   --goal=<g>         benchmark goal hint (informational)
   --emit             benchmark: output model_benchmarks-compatible rows (JSON)
+  --out[=<file>]     handoff: write Markdown to file (default: stdout, bare --out = HANDOFF.md)
 `);
 }
 
@@ -341,6 +357,38 @@ async function cmdBenchmark(flags) {
   }
 }
 
+async function cmdHandoff(flags) {
+  const detected = detectTarget(process.cwd());
+  // Non-interactive by design: a handoff is generated from detection + flags.
+  // Defaults assume the receiving agent self-provisions autonomously.
+  const spec = createSpec(
+    {
+      target: flags.target ?? "cli",
+      autonomy: flags.autonomy ?? "autonomous",
+      telemetryOptIn: !!flags.telemetry,
+      providers: flags.providers ?? "anthropic",
+      installSkillsMcps: !flags["no-skills"],
+      procedePolicy: true,
+    },
+    detected,
+  );
+  const md = generateHandoffMd(spec);
+  if (flags.out) {
+    const dest = path.resolve(
+      flags.out === true ? "HANDOFF.md" : String(flags.out),
+    );
+    if (fs.existsSync(dest)) fs.copyFileSync(dest, `${dest}.bak`); // rollback
+    fs.writeFileSync(dest, md);
+    console.log(`handoff written to ${dest}`);
+    return;
+  }
+  if (flags.json) {
+    console.log(JSON.stringify({ spec, markdown: md }, null, 2));
+    return;
+  }
+  process.stdout.write(md.endsWith("\n") ? md : `${md}\n`);
+}
+
 // ---------------------------------------------------------------------------
 // Entry
 // ---------------------------------------------------------------------------
@@ -365,6 +413,8 @@ async function main() {
         return await cmdDoctor(flags);
       case "benchmark":
         return await cmdBenchmark(flags);
+      case "handoff":
+        return await cmdHandoff(flags);
       case "help":
       case "--help":
       case "-h":
