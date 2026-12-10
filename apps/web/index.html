@@ -21,26 +21,47 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido" data-i18n="skip.link"
+      >Saltar al contenido</a
+    >
     <div class="noise" aria-hidden="true"></div>
 
     <header class="site-header">
-      <nav class="nav container" aria-label="Principal">
-        <a class="brand" href="#top" aria-label="all-for-one inicio">
+      <nav
+        class="nav container"
+        aria-label="Principal"
+        data-i18n-aria="aria.nav"
+      >
+        <a
+          class="brand"
+          href="#top"
+          aria-label="all-for-one inicio"
+          data-i18n-aria="aria.brand"
+        >
           <span class="brand-mark">◆</span> all-for-one
         </a>
         <div class="nav-links">
-          <a href="#install">Install</a>
-          <a href="#agentes">Agentes</a>
-          <a href="#metrics">Métricas</a>
+          <a href="#install" data-i18n="nav.install">Instalar</a>
+          <a href="#agentes" data-i18n="nav.agents">Agentes</a>
+          <a href="#metrics" data-i18n="nav.metrics">Métricas</a>
           <a href="https://github.com/Axel-DaMage/all-for-one" rel="noreferrer"
             >GitHub</a
           >
+          <button
+            id="lang-toggle"
+            class="theme-toggle lang-toggle"
+            type="button"
+            aria-label="Cambiar a inglés"
+            data-i18n-aria="aria.lang"
+          >
+            ES/EN
+          </button>
           <button
             id="theme-toggle"
             class="theme-toggle"
             type="button"
             aria-label="Invertir modo blanco y negro"
+            data-i18n-aria="aria.theme"
             aria-pressed="false"
           >
             <span aria-hidden="true">◐</span>
@@ -51,29 +72,37 @@
 
     <main id="contenido">
       <section id="top" class="hero container section">
-        <p class="eyebrow">local-first · supabase · agent infrastructure</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">
+          local-first · supabase · agent infrastructure
+        </p>
         <h1>all-for-one</h1>
-        <p class="hero-copy">
+        <p class="hero-copy" data-i18n="hero.copy">
           Un installer y control plane para dejar cualquier CLI, app de IA, Gem,
           web o provider custom listo para trabajar con agentes autónomos.
         </p>
-        <div class="hero-actions" aria-label="Acciones principales">
-          <a class="button primary" href="#install">Instalar prototipo</a>
-          <a class="button" href="#metrics">Ver métricas</a>
+        <div
+          class="hero-actions"
+          aria-label="Acciones principales"
+          data-i18n-aria="aria.heroActions"
+        >
+          <a class="button primary" href="#install" data-i18n="hero.cta"
+            >Instalar</a
+          >
         </div>
         <div
           class="terminal-card"
           role="img"
           aria-label="Ejemplo de terminal instalando all-for-one"
+          data-i18n-aria="aria.terminal"
         >
           <div class="terminal-bar">
             <span></span><span></span><span></span>
           </div>
-          <pre><code>$ npx all-for-one install
-? target: cli
-? mode: turbo
-? telemetry: opt-in
-? providers: cognition, openai, custom
+          <pre><code data-i18n="hero.terminal">$ npx all-for-one install
+→ target: auto
+→ mode: turbo
+→ telemetry: opt-in
+→ providers: auto
 ✓ skills auditadas
 ✓ MCPs configurados
 ✓ AGENTS.md generado</code></pre>
@@ -90,127 +119,94 @@
 
       <section id="install" class="section container">
         <div class="section-heading">
-          <p class="eyebrow">instalación estúpidamente simple</p>
-          <h2>Preguntas mínimas. Decisiones autónomas.</h2>
-          <p>
-            La web y la terminal solo preguntan lo que no se puede inferir. Todo
-            lo demás se detecta desde el proyecto.
+          <p class="eyebrow" data-i18n="install.eyebrow">
+            instalación estúpidamente simple
+          </p>
+          <h2 data-i18n="install.title">
+            Cero preguntas. Decisiones autónomas.
+          </h2>
+          <p data-i18n="install.desc">
+            La web y la terminal no preguntan nada: la IA infiere toda la
+            configuración desde el proyecto.
           </p>
         </div>
         <div class="grid two">
-          <form id="installer-preview" class="card form-card">
-            <h3>Installer preview</h3>
-            <label>
-              Target
-              <select name="target">
-                <option value="cli">CLI</option>
-                <option value="web">Web</option>
-                <option value="ai_app">AI app</option>
-                <option value="provider">Provider custom</option>
-                <option value="gem">Gem</option>
-              </select>
-            </label>
-            <label>
-              Autonomía
-              <select name="mode">
-                <option value="turbo">turbo</option>
-                <option value="normal">normal</option>
-                <option value="autonomous">autonomous</option>
-              </select>
-            </label>
-            <fieldset>
-              <legend>Providers</legend>
-              <label
-                ><input
-                  type="checkbox"
-                  name="provider"
-                  value="cognition"
-                  checked
-                />
-                Cognition</label
-              >
-              <label
-                ><input type="checkbox" name="provider" value="openai" />
-                OpenAI</label
-              >
-              <label
-                ><input type="checkbox" name="provider" value="anthropic" />
-                Anthropic</label
-              >
-              <label
-                ><input type="checkbox" name="provider" value="google" />
-                Google</label
-              >
-            </fieldset>
-            <label class="checkline"
-              ><input type="checkbox" name="telemetry" checked /> Telemetría
-              opt-in</label
+          <div class="card form-card">
+            <h3 data-i18n="install.cardTitle">Installer preview</h3>
+            <p data-i18n="install.cardCopy">
+              Un solo botón. El agente detecta target, modo, providers y tooling
+              automáticamente.
+            </p>
+            <button
+              id="install-auto"
+              class="button primary"
+              type="button"
+              data-i18n="install.button"
             >
-            <label class="checkline"
-              ><input type="checkbox" name="procede" checked /> Protocolo
-              Procede</label
-            >
-            <button class="button primary" type="submit">Generar plan</button>
-          </form>
+              Instalar automáticamente
+            </button>
+          </div>
           <div class="card output-card" aria-live="polite">
-            <h3>Plan generado</h3>
+            <h3 data-i18n="install.outputTitle">Plan generado</h3>
             <pre
               id="plan-output"
-            ><code>Selecciona opciones y genera un plan local.</code></pre>
+            ><code data-i18n="install.outputHint">Pulsa el botón para generar el plan local.</code></pre>
           </div>
         </div>
       </section>
 
       <section id="agentes" class="section container">
         <div class="section-heading">
-          <p class="eyebrow">agent operating system</p>
-          <h2>Todo lo invisible, automatizado.</h2>
+          <p class="eyebrow" data-i18n="agents.eyebrow">
+            agent operating system
+          </p>
+          <h2 data-i18n="agents.title">Todo lo invisible, automatizado.</h2>
         </div>
         <div class="grid three">
           <article class="card">
             <span class="icon">⌘</span>
-            <h3>Specs primero</h3>
-            <p>
+            <h3 data-i18n="card.specs.title">Specs primero</h3>
+            <p data-i18n="card.specs.body">
               Genera AGENTS.md, tareas atómicas y decisiones trazables antes de
               escribir código.
             </p>
           </article>
           <article class="card">
             <span class="icon">⇄</span>
-            <h3>Skills + MCPs</h3>
-            <p>
+            <h3 data-i18n="card.skills.title">Skills + MCPs</h3>
+            <p data-i18n="card.skills.body">
               Busca, audita e instala tooling relevante sin instalar nada
               sospechoso.
             </p>
           </article>
           <article class="card">
             <span class="icon">✚</span>
-            <h3>Self-healing</h3>
-            <p>
+            <h3 data-i18n="card.heal.title">Self-healing</h3>
+            <p data-i18n="card.heal.body">
               Diagnostica procesos, puertos, logs, memoria y disco; recupera
               servicios conservadoramente.
             </p>
           </article>
           <article class="card">
             <span class="icon">◌</span>
-            <h3>Model ranking</h3>
-            <p>
+            <h3 data-i18n="card.rank.title">Model ranking</h3>
+            <p data-i18n="card.rank.body">
               Benchmarks de latencia, costo y éxito para elegir el modelo
               correcto en modo real.
             </p>
           </article>
           <article class="card">
             <span class="icon">▣</span>
-            <h3>Supabase metrics</h3>
-            <p>
+            <h3 data-i18n="card.supa.title">Supabase metrics</h3>
+            <p data-i18n="card.supa.body">
               Telemetría opt-in, instalaciones, eventos y métricas agregadas
               para mejora continua.
             </p>
           </article>
           <article class="card">
             <span class="icon">⚑</span>
-            <h3>GPL-3.0</h3>
-            <p>
+            <h3 data-i18n="card.gpl.title">GPL-3.0</h3>
+            <p data-i18n="card.gpl.body">
               Open source por defecto, pensado para CLIs, apps, webs/Gems y
               providers personalizados.
             </p>
@@ -220,25 +216,39 @@
 
       <section id="metrics" class="section container">
         <div class="section-heading compact">
-          <p class="eyebrow">métricas minimalistas</p>
-          <h2>Señal sin ruido.</h2>
+          <p class="eyebrow" data-i18n="metrics.eyebrow">
+            métricas minimalistas
+          </p>
+          <h2 data-i18n="metrics.title">Señal sin ruido.</h2>
         </div>
-        <div class="metrics-grid" aria-label="Métricas del prototipo">
+        <div
+          class="metrics-grid"
+          aria-label="Métricas del prototipo"
+          data-i18n-aria="aria.metricsGrid"
+        >
           <article class="metric">
             <span class="metric-value" data-value="128">0</span
-            ><span class="metric-label">installations</span>
+            ><span class="metric-label" data-i18n="metric.installs"
+              >instalaciones</span
+            >
           </article>
           <article class="metric">
             <span class="metric-value" data-value="42">0</span
-            ><span class="metric-label">skills audited</span>
+            ><span class="metric-label" data-i18n="metric.skills"
+              >skills auditadas</span
+            >
           </article>
           <article class="metric">
             <span class="metric-value" data-value="17">0</span
-            ><span class="metric-label">MCPs active</span>
+            ><span class="metric-label" data-i18n="metric.mcps"
+              >MCPs activos</span
+            >
           </article>
           <article class="metric">
             <span class="metric-value" data-value="820">0</span
-            ><span class="metric-label">ms median latency</span>
+            ><span class="metric-label" data-i18n="metric.latency"
+              >latencia mediana (ms)</span
+            >
           </article>
         </div>
         <div class="card chart-card">
@@ -246,18 +256,21 @@
             class="chart"
             role="img"
             aria-label="Gráfico minimalista de latencia por modelo"
+            data-i18n-aria="aria.chart"
           >
             <span style="--h: 42%"></span><span style="--h: 68%"></span
             ><span style="--h: 55%"></span><span style="--h: 82%"></span
             ><span style="--h: 61%"></span>
           </div>
-          <p>Model ranking: low → medium → high → max lightning.</p>
+          <p data-i18n="chart.caption">
+            Model ranking: low → medium → high → max lightning.
+          </p>
         </div>
       </section>
     </main>
 
     <footer class="footer container">
-      <p>
+      <p data-i18n="footer.copy">
         GPL-3.0 · construido para agentes, humanos y sistemas que se recuperan
         solos.
       </p>
