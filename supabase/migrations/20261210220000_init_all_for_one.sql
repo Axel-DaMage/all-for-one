@@ -123,7 +123,7 @@ revoke all on public.mcp_installs from anon;
 grant select, insert, update on public.profiles to authenticated;
 grant select, insert on public.installations to authenticated;
 grant select, insert on public.events to authenticated;
-grant select, insert on public.model_benchmarks to authenticated;
+grant select on public.model_benchmarks to authenticated;
 grant select, insert on public.skill_installs to authenticated;
 grant select, insert on public.mcp_installs to authenticated;
 
@@ -167,15 +167,13 @@ create policy "events_insert_own" on public.events
       and i.user_id = (select auth.uid())
   ));
 
--- model_benchmarks: anonymous product data (no user_id). Readable/writable by
--- authenticated clients only; still denied to anon.
+-- model_benchmarks: anonymous product data (no user_id). Readable by
+-- authenticated clients only; inserts are backend/service_role-only because
+-- client-submitted scores would otherwise be trivially forgeable.
 create policy "model_benchmarks_select_auth" on public.model_benchmarks
   for select to authenticated
   using (true);
 
-create policy "model_benchmarks_insert_auth" on public.model_benchmarks
-  for insert to authenticated
-  with check (true);
 
 -- skill_installs / mcp_installs: owner of the parent installation only.
 create policy "skill_installs_select_own" on public.skill_installs

@@ -44,6 +44,6 @@ insert into public.mcp_installs (id, installation_id, server, transport, enabled
 
 insert into public.model_benchmarks (id, model, provider, latency_ms, success, cost_estimate, score, created_at) values
   ('b33f0001-0000-4000-8000-000000000001', 'swe-2',        'cognition', 1820.40, true,  0.012000, 8.700, now() - interval '1 day'),
-  ('b33f0001-0000-4000-8000-000000000002', 'gpt-5.2',      'openai',    1410.10, true,  0.018500, 9.100, now() - interval '1 day'),
-  ('b33f0001-0000-4000-8000-000000000003', 'claude-opus',  'anthropic', 2215.75, true,  0.024000, 9.300, now() - interval '1 day'),
+  ('b33f0001-0000-4000-8000-000000000002', 'gpt-5.1',      'openai',    1410.10, true,  0.018500, 9.100, now() - interval '1 day'),
+  ('b33f0001-0000-4000-8000-000000000003', 'claude-opus-4.5',  'anthropic', 2215.75, true,  0.024000, 9.300, now() - interval '1 day'),
   ('b33f0001-0000-4000-8000-000000000004', 'gemini-3-pro', 'google',    1980.00, false, null,     null,  now() - interval '1 day');

@@ -57,15 +57,14 @@ alter table public.skill_installs
   add constraint skill_installs_scope_check
   check (scope in ('project', 'global'));
 
--- Benchmark submissions are authenticated-only and contain no user ownership.
+-- Benchmark submissions are backend/service_role-only: authenticated users may
+-- read rankings but must not forge benchmark rows.
 drop policy if exists model_benchmarks_select_authenticated on public.model_benchmarks;
 drop policy if exists model_benchmarks_select_auth on public.model_benchmarks;
 drop policy if exists model_benchmarks_insert_auth on public.model_benchmarks;
 
 create policy "model_benchmarks_select_auth" on public.model_benchmarks
   for select to authenticated using (true);
-create policy "model_benchmarks_insert_auth" on public.model_benchmarks
-  for insert to authenticated with check (true);
 
 -- Drift repair: indexes declared by the reviewed schema but missing remotely.
 create index if not exists installations_created_at_idx     on public.installations (created_at desc);
@@ -96,7 +95,7 @@ revoke all on public.mcp_installs from authenticated;
 grant select, insert, update on public.profiles to authenticated;
 grant select, insert on public.installations to authenticated;
 grant select, insert on public.events to authenticated;
-grant select, insert on public.model_benchmarks to authenticated;
+grant select on public.model_benchmarks to authenticated;
 grant select, insert on public.skill_installs to authenticated;
 grant select, insert on public.mcp_installs to authenticated;
 
