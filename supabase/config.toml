@@ -1,0 +1,9 @@
+# all-for-one — minimal Supabase CLI config.
+# Remote project: all-for-one (project_ref: ibfdpfvumlhrgbaayjqi, region: sa-east-1)
+# Link with: supabase link --project-ref ibfdpfvumlhrgbaayjqi
+project_id = "all-for-one"
+
+# Seed files run on `supabase db reset` / `supabase db seed` (local/dev only).
+[db.seed]
+enabled = true
+sql_paths = ["./seed/seed.sql"]
