@@ -3,12 +3,11 @@
   --bg: #f7f7f2;
   --fg: #101014;
   --muted: #5f6570;
-  --card: rgba(255, 255, 255, 0.76);
-  --line: rgba(16, 16, 20, 0.14);
+  --card: #ffffff;
+  --line: #d8d8cf;
   --red: #d52b1e;
   --blue: #0039a6;
   --white: #ffffff;
-  --shadow: 0 24px 80px rgba(0, 0, 0, 0.08);
 }
 
 html[data-theme="dark"] {
@@ -16,9 +15,10 @@ html[data-theme="dark"] {
   --bg: #08090c;
   --fg: #f6f6f1;
   --muted: #a4aab5;
-  --card: rgba(12, 14, 18, 0.78);
-  --line: rgba(246, 246, 241, 0.16);
-  --shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+  --card: #0c0e12;
+  --line: #262a31;
+  --red: #f47068;
+  --blue: #7ea0ff;
 }
 
 * {
@@ -49,8 +49,8 @@ input {
   font: inherit;
 }
 :focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 4px;
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
 }
 
 .skip-link {
@@ -71,15 +71,14 @@ input {
   margin-inline: auto;
 }
 .section {
-  padding: 5rem 0;
+  padding: 6rem 0;
 }
 .site-header {
   position: sticky;
   top: 0;
   z-index: 5;
   border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(18px);
+  background: var(--bg);
 }
 .nav {
   display: flex;
@@ -97,17 +96,20 @@ input {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
   font-size: 0.85rem;
 }
 .theme-toggle {
   min-width: 44px;
   min-height: 44px;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--card);
+  border-radius: 0;
+  background: var(--bg);
   color: var(--fg);
   cursor: pointer;
+}
+.theme-toggle:hover {
+  border-color: var(--fg);
 }
 
 .hero {
@@ -154,24 +156,27 @@ h3 {
   gap: 0.8rem;
   flex-wrap: wrap;
   justify-content: center;
-  margin: 1.4rem 0 2rem;
+  margin: 1.6rem 0 2.5rem;
 }
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0.75rem 1.1rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--card);
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--fg);
+  border-radius: 0;
+  background: var(--bg);
   color: var(--fg);
   cursor: pointer;
+}
+.button:hover {
+  background: var(--fg);
+  color: var(--bg);
 }
 .button.primary {
   background: var(--fg);
   color: var(--bg);
-  border-color: var(--fg);
 }
 .button.primary:hover {
   background: var(--red);
@@ -180,18 +185,17 @@ h3 {
 }
 
 .terminal-card,
-.card,
-.metric {
+.card {
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: 0;
   background: var(--card);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(18px);
 }
 .terminal-card {
   width: min(720px, 100%);
   overflow: hidden;
   text-align: left;
+  border-color: var(--fg);
+  box-shadow: 8px 8px 0 var(--line);
 }
 .terminal-bar {
   display: flex;
@@ -202,7 +206,7 @@ h3 {
 .terminal-bar span {
   width: 0.7rem;
   height: 0.7rem;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--line);
 }
 .terminal-bar span:nth-child(1) {
@@ -220,6 +224,7 @@ code {
   font-family: inherit;
 }
 
+/* --- Ocean: stepped pixel waves, rectangular rocks, glyph birds --- */
 .ocean {
   position: relative;
   height: 220px;
@@ -228,61 +233,76 @@ code {
 }
 .wave {
   position: absolute;
-  left: -20%;
+  z-index: 1;
+  left: calc(var(--step, 48px) * -1);
   bottom: 0;
-  width: 140%;
-  height: 90px;
-  opacity: 0.72;
-  background-image: radial-gradient(
-    66px 46px at 50% 108%,
-    var(--blue) 60%,
-    transparent 62%
-  );
-  background-size: 96px 100%;
-  background-repeat: repeat-x;
-  animation: wave-slide 10s linear infinite;
+  width: calc(100% + var(--step, 48px) * 2);
+  height: var(--hgt, 96px);
+  --crenel: 14px;
+  background-image:
+    linear-gradient(90deg, var(--wc) 50%, transparent 50%),
+    linear-gradient(var(--wc), var(--wc));
+  background-size:
+    var(--step, 48px) var(--crenel),
+    100% calc(100% - var(--crenel));
+  background-position:
+    0 0,
+    0 100%;
+  background-repeat: repeat-x, no-repeat;
+  animation: wave-slide var(--dur, 16s) linear infinite;
+}
+.wave-a {
+  --step: 64px;
+  --hgt: 128px;
+  --wc: color-mix(in srgb, var(--blue) 26%, var(--bg));
+  --dur: 22s;
 }
 .wave-b {
-  bottom: 24px;
-  opacity: 0.42;
-  background-position-x: 48px;
-  animation-duration: 14s;
+  --step: 48px;
+  --crenel: 12px;
+  --hgt: 96px;
+  --wc: color-mix(in srgb, var(--blue) 55%, var(--bg));
+  --dur: 15s;
   animation-direction: reverse;
 }
 .wave-c {
-  bottom: 48px;
-  opacity: 0.22;
-  background-position-x: 24px;
-  animation-duration: 18s;
+  --step: 32px;
+  --crenel: 10px;
+  --hgt: 64px;
+  --wc: var(--blue);
+  --dur: 10s;
 }
 .rocks span {
   position: absolute;
-  bottom: 8px;
-  width: 0;
-  height: 0;
-  border-left: 28px solid transparent;
-  border-right: 28px solid transparent;
-  border-bottom: 42px solid var(--fg);
-  opacity: 0.16;
+  z-index: 2;
+  bottom: 0;
+  width: 56px;
+  height: 20px;
+  background: var(--fg);
 }
 .rocks span:nth-child(1) {
   left: 12%;
+  width: 44px;
+  height: 26px;
 }
 .rocks span:nth-child(2) {
   left: 48%;
-  transform: scale(1.4);
+  width: 72px;
+  height: 34px;
+  box-shadow: 10px -10px 0 0 var(--fg);
 }
 .rocks span:nth-child(3) {
   right: 14%;
-  transform: scale(0.8);
+  width: 30px;
+  height: 16px;
 }
 .birds {
   position: absolute;
+  z-index: 3;
   top: 30px;
   left: 0;
   width: 100%;
-  color: var(--fg);
-  opacity: 0.5;
+  color: var(--muted);
   animation: birds-float 16s linear infinite;
 }
 .birds span {
@@ -303,7 +323,7 @@ code {
 
 .section-heading {
   max-width: 720px;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 .section-heading p {
   color: var(--muted);
@@ -314,7 +334,7 @@ code {
 }
 .grid {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 .grid.two {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -323,7 +343,10 @@ code {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .card {
-  padding: 1.2rem;
+  padding: 1.4rem;
+}
+.card:hover {
+  border-color: var(--fg);
 }
 .card p {
   color: var(--muted);
@@ -335,13 +358,14 @@ code {
   width: 38px;
   height: 38px;
   margin-bottom: 1rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border: 1px solid var(--fg);
+  border-radius: 0;
   color: var(--red);
 }
 .form-card {
   display: grid;
   gap: 1rem;
+  align-content: start;
 }
 label,
 fieldset {
@@ -364,8 +388,8 @@ input[type="checkbox"] {
 select {
   min-height: 44px;
   padding: 0 0.8rem;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  border: 1px solid var(--fg);
+  border-radius: 0;
   background: var(--bg);
   color: var(--fg);
 }
@@ -376,12 +400,13 @@ select {
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
 }
 .metric {
-  padding: 1rem;
-  text-align: center;
+  padding: 1rem 0 0;
+  border-top: 2px solid var(--fg);
+  text-align: left;
 }
 .metric-value {
   display: block;
@@ -409,8 +434,13 @@ select {
 .chart span {
   width: 42px;
   height: var(--h);
-  border-radius: 999px 999px 0 0;
-  background: linear-gradient(180deg, var(--red), var(--blue));
+  background: var(--fg);
+}
+.chart span:nth-child(even) {
+  background: var(--blue);
+}
+.chart span:last-child {
+  background: var(--red);
 }
 .footer {
   padding: 2rem 0 4rem;
@@ -418,17 +448,12 @@ select {
   text-align: center;
 }
 .noise {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: radial-gradient(currentColor 0.65px, transparent 0.65px);
-  background-size: 8px 8px;
+  display: none;
 }
 
 @keyframes wave-slide {
   to {
-    transform: translateX(96px);
+    transform: translateX(var(--step));
   }
 }
 @keyframes birds-float {
