@@ -2,6 +2,7 @@
 .env
 .env.*
 .devin/mcp_config.local.json
+**/mcp_config.local.json
 
 # dependencies / builds
 node_modules/
@@ -18,3 +19,4 @@ tmp/
 .DS_Store
 .playwright-mcp/
 public/
+.all-for-one/

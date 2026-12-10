@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-out="public"
-rm -rf "$out"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+out="$ROOT/public"
+rm -rf -- "$out"
 mkdir -p "$out"
-cp -R apps/web/. "$out"/
+cp -R "$ROOT/apps/web/." "$out"/
 
 test -f "$out/index.html"
 test -f "$out/styles.css"
