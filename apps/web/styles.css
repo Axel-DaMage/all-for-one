@@ -147,6 +147,25 @@ html[data-theme="dark"] .chile-flag {
 .nav-links a:focus-visible::after {
   width: 100%;
 }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 700;
+}
+.nav-cta::after {
+  display: none;
+}
+.nav-cta:hover {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--white);
+}
 .theme-toggle {
   min-width: 44px;
   min-height: 44px;
