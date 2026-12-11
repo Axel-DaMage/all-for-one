@@ -1,149 +1,5 @@
 const PROJECT_REF = "ibfdpfvumlhrgbaayjqi";
-const PROJECT_URL = `https://${PROJECT_REF}.supabase.co`;
-const REPO_URL = "https://github.com/Axel-DaMage/all-for-one";
-const VAULT_PATH =
-  "/home/d4mag3/Documents/notas/ObsidianNotes/Sinc/all-for-one";
-
-const HANDOFF = {
-  es: `# HANDOFF — all-for-one · instalación automatizada
-
-> Handoff autocontenido para cualquier agente (Devin, CLI, web). Ejecuta la instalación completa sin preguntas: lee contexto, instala skills/MCPs, genera AGENTS.md, verifica smoke y reporta en Obsidian.
-
-## 0. Sesión
-- session_id: <elige-un-id-corto>
-- Modo: turbo · local-first · sin PRs durante hackathon
-- Commits atómicos locales; acciones administrativas/destructivas requieren la palabra clave \`Procede\`.
-
-## 1. Contexto del repo
-- Proyecto: \`all-for-one\` — installer y control plane local-first para entornos de agentes IA.
-- Repo remoto: ${REPO_URL}
-- Monorepo npm workspaces: \`packages/{core,cli,hermes}\`, \`apps/web\` estático, \`supabase/\` (migrations + seed), \`ops/scripts\`.
-- Requisitos: Node.js >= 20, bash, python3 (solo para servir la web). Sin dependencias externas.
-- Al entrar: lee \`AGENTS.md\` y \`TRIGGER_ALL_FOR_ONE.md\` en la raíz antes de escribir código.
-
-## 2. Objetivos
-1. Dejar el entorno instalado y verificado end-to-end.
-2. Instalar/auditar skills y MCPs requeridos (nunca instalar sin auditoría).
-3. Generar/verificar \`AGENTS.md\` del proyecto destino.
-4. Ejecutar smoke completo y reportar en Obsidian.
-
-## 3. Supabase (sin secretos)
-- project_ref: \`${PROJECT_REF}\` · org \`builder-day\` · region \`sa-east-1\`
-- URL: ${PROJECT_URL}
-- Frontend/CLI usan solo anon key vía env local; \`service_role\` jamás en frontend.
-- NUNCA commitear: \`.env*\`, \`.devin/mcp_config.local.json\`, tokens ni keys. Sin credenciales, trabaja con mocks.
-
-## 4. Archivos a crear/verificar
-- \`AGENTS.md\`, \`TRIGGER_ALL_FOR_ONE.md\` (raíz)
-- \`supabase/migrations/*.sql\`, \`supabase/seed/seed.sql\`, \`supabase/config.toml\`
-- \`.devin/skills/supabase/SKILL.md\` (skill ya auditada)
-- \`.devin/mcp_config.local.json\` (LOCAL ONLY — fuera de git)
-- \`packages/core/index.js\`, \`packages/core/skill-mcp-installer.js\`
-- \`packages/cli/bin.js\`, \`packages/hermes/{index.js,auto_benchmark_models.js,curated_models.json}\`
-- \`ops/scripts/{smoke.sh,build-web.sh}\`
-- \`apps/web/{index.html,styles.css,app.js}\`
-
-## 5. Pasos de instalación
-1. Abre el repo y lee \`AGENTS.md\` + \`TRIGGER_ALL_FOR_ONE.md\`.
-2. Skills: audita cada skill antes de instalar (inventario de archivos, patrones peligrosos, prompt injection, dominios externos, source_repo). Instala solo si veredicto CLEAN, en \`.devin/skills/\`. La skill \`supabase\` ya está auditada.
-3. MCPs: configura \`.devin/mcp_config.local.json\` en scope local con el MCP de Supabase apuntando al project_ref de arriba. No commitear.
-4. Ejecuta el installer: \`node packages/cli/bin.js install --yes\` (equivale a \`npm run cli -- install --yes\`). Detecta target, modo, providers y tooling automáticamente.
-5. AGENTS.md: el installer usa \`generateAgentsMd\` de \`packages/core\`; verifica que \`AGENTS.md\` exista, describa reglas del proyecto y quede actualizado.
-6. Smoke: \`npm run smoke\` y \`node --check apps/web/app.js\`.
-7. Web: \`npm run build:web\` → \`npm run web\` → \`curl -sI http://localhost:4173\` debe responder 200.
-
-## 6. Verificación (definition of done)
-- [ ] \`npm run smoke\` → \`[smoke] ALL OK\`
-- [ ] \`node --check apps/web/app.js\` sin errores
-- [ ] \`public/\` generado por \`build:web\`
-- [ ] \`AGENTS.md\` presente y coherente con el proyecto
-- [ ] Ningún secreto en git (\`.env*\`, \`mcp_config.local.json\` fuera del índice)
-
-## 7. Reporte en Obsidian
-- Vault canónico: \`${VAULT_PATH}\` (si no existe en esta máquina, crea la estructura equivalente y repórtalo).
-- Crea \`agents/<session_id>.md\` con el resumen de tu sesión.
-- Append-only en \`30_FEED.md\` tras cada micro-tarea:
-
-\`\`\`md
-## [YYYY-MM-DD HH:mm] sesion=<id> etapa=<n> estado=<done|blocked|progress>
-- Hecho:
-- Siguiente:
-- Bloqueos:
-- Archivos tocados:
-\`\`\`
-
-- Bloqueo real → márcalo \`BLOQUEANTE\` en \`20_PREGUNTAS.md\` y repórtalo.
-`,
-  en: `# HANDOFF — all-for-one · automated install
-
-> Self-contained handoff for any agent (Devin, CLI, web). Runs the full install with zero questions: read context, install skills/MCPs, generate AGENTS.md, verify smoke, report in Obsidian.
-
-## 0. Session
-- session_id: <pick-a-short-id>
-- Mode: turbo · local-first · no PRs during hackathon
-- Atomic local commits; administrative/destructive actions require the keyword \`Procede\`.
-
-## 1. Repo context
-- Project: \`all-for-one\` — local-first installer and control plane for AI agent environments.
-- Remote repo: ${REPO_URL}
-- npm workspaces monorepo: \`packages/{core,cli,hermes}\`, static \`apps/web\`, \`supabase/\` (migrations + seed), \`ops/scripts\`.
-- Requirements: Node.js >= 20, bash, python3 (only to serve the web). No external dependencies.
-- On entry: read \`AGENTS.md\` and \`TRIGGER_ALL_FOR_ONE.md\` at the root before writing code.
-
-## 2. Objectives
-1. Leave the environment installed and verified end-to-end.
-2. Install/audit required skills and MCPs (never install without audit).
-3. Generate/verify the target project's \`AGENTS.md\`.
-4. Run the full smoke suite and report in Obsidian.
-
-## 3. Supabase (no secrets)
-- project_ref: \`${PROJECT_REF}\` · org \`builder-day\` · region \`sa-east-1\`
-- URL: ${PROJECT_URL}
-- Frontend/CLI use only the anon key via local env; \`service_role\` never in the frontend.
-- NEVER commit: \`.env*\`, \`.devin/mcp_config.local.json\`, tokens or keys. Without credentials, work with mocks.
-
-## 4. Files to create/verify
-- \`AGENTS.md\`, \`TRIGGER_ALL_FOR_ONE.md\` (root)
-- \`supabase/migrations/*.sql\`, \`supabase/seed/seed.sql\`, \`supabase/config.toml\`
-- \`.devin/skills/supabase/SKILL.md\` (already audited skill)
-- \`.devin/mcp_config.local.json\` (LOCAL ONLY — keep out of git)
-- \`packages/core/index.js\`, \`packages/core/skill-mcp-installer.js\`
-- \`packages/cli/bin.js\`, \`packages/hermes/{index.js,auto_benchmark_models.js,curated_models.json}\`
-- \`ops/scripts/{smoke.sh,build-web.sh}\`
-- \`apps/web/{index.html,styles.css,app.js}\`
-
-## 5. Install steps
-1. Open the repo and read \`AGENTS.md\` + \`TRIGGER_ALL_FOR_ONE.md\`.
-2. Skills: audit every skill before installing (file inventory, dangerous patterns, prompt injection, external domains, source_repo). Install only on CLEAN verdict, into \`.devin/skills/\`. The \`supabase\` skill is already audited.
-3. MCPs: configure \`.devin/mcp_config.local.json\` in local scope with the Supabase MCP pointing at the project_ref above. Do not commit.
-4. Run the installer: \`node packages/cli/bin.js install --yes\` (same as \`npm run cli -- install --yes\`). It auto-detects target, mode, providers and tooling.
-5. AGENTS.md: the installer uses \`generateAgentsMd\` from \`packages/core\`; verify \`AGENTS.md\` exists, describes project rules and stays current.
-6. Smoke: \`npm run smoke\` and \`node --check apps/web/app.js\`.
-7. Web: \`npm run build:web\` → \`npm run web\` → \`curl -sI http://localhost:4173\` must return 200.
-
-## 6. Verification (definition of done)
-- [ ] \`npm run smoke\` → \`[smoke] ALL OK\`
-- [ ] \`node --check apps/web/app.js\` clean
-- [ ] \`public/\` generated by \`build:web\`
-- [ ] \`AGENTS.md\` present and coherent with the project
-- [ ] No secrets in git (\`.env*\`, \`mcp_config.local.json\` out of the index)
-
-## 7. Obsidian report
-- Canonical vault: \`${VAULT_PATH}\` (if missing on this machine, create the equivalent structure and report it).
-- Create \`agents/<session_id>.md\` with your session summary.
-- Append-only entry in \`30_FEED.md\` after each micro-task:
-
-\`\`\`md
-## [YYYY-MM-DD HH:mm] sesion=<id> etapa=<n> estado=<done|blocked|progress>
-- Hecho:
-- Siguiente:
-- Bloqueos:
-- Archivos tocados:
-\`\`\`
-
-- Real blocker → mark it \`BLOQUEANTE\` in \`20_PREGUNTAS.md\` and report it.
-`,
-};
+const HANDOFF_ENDPOINT = `https://${PROJECT_REF}.supabase.co/functions/v1/install-handoff`;
 
 const root = document.documentElement;
 root.classList.add("js");
@@ -199,6 +55,8 @@ const I18N = {
     "handoff.copy": "Copiar Markdown",
     "handoff.download": "Descargar .md",
     "handoff.ready": "Handoff generado. Cópialo o descárgalo.",
+    "handoff.loading": "Generando handoff real en Supabase…",
+    "handoff.error": "No se pudo generar el handoff. Inténtalo de nuevo.",
     "handoff.copied": "Copiado al portapapeles.",
     "handoff.copyFail":
       "No se pudo copiar automáticamente; selecciona el texto del handoff.",
@@ -283,6 +141,8 @@ const I18N = {
     "handoff.copy": "Copy Markdown",
     "handoff.download": "Download .md",
     "handoff.ready": "Handoff generated. Copy it or download it.",
+    "handoff.loading": "Generating real handoff through Supabase…",
+    "handoff.error": "Could not generate the handoff. Try again.",
     "handoff.copied": "Copied to clipboard.",
     "handoff.copyFail":
       "Could not copy automatically; select the handoff text manually.",
@@ -346,8 +206,8 @@ const t = (key) => (I18N[currentLang] || I18N.es)[key] || key;
 const setStatus = (key) => {
   if (handoffStatus) handoffStatus.textContent = key ? t(key) : "";
 };
-const renderHandoff = () => {
-  currentHandoff = HANDOFF[currentLang] || HANDOFF.es;
+const renderHandoff = (markdown) => {
+  currentHandoff = markdown;
   if (output) {
     output.textContent = currentHandoff;
     output.removeAttribute("data-i18n");
@@ -370,7 +230,6 @@ const applyLang = (lang) => {
   if (metaDescription && dict["meta.description"]) {
     metaDescription.setAttribute("content", dict["meta.description"]);
   }
-  if (currentHandoff) renderHandoff();
   localStorage.setItem("afo-lang", currentLang);
 };
 
@@ -381,11 +240,38 @@ langToggle?.addEventListener("click", () => {
 
 applyLang(currentLang);
 
-installButton?.addEventListener("click", () => {
-  renderHandoff();
-  copyButton?.removeAttribute("disabled");
-  downloadButton?.removeAttribute("disabled");
-  setStatus("handoff.ready");
+installButton?.addEventListener("click", async () => {
+  installButton.setAttribute("disabled", "");
+  copyButton?.setAttribute("disabled", "");
+  downloadButton?.setAttribute("disabled", "");
+  setStatus("handoff.loading");
+
+  try {
+    const response = await fetch(HANDOFF_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      cache: "no-store",
+      body: JSON.stringify({
+        target: "web",
+        mode: "turbo",
+        telemetry_opt_in: false,
+        locale: currentLang,
+      }),
+    });
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !data?.ok || typeof data.handoff !== "string") {
+      throw new Error(data?.error || `handoff_http_${response.status}`);
+    }
+
+    renderHandoff(data.handoff);
+    copyButton?.removeAttribute("disabled");
+    downloadButton?.removeAttribute("disabled");
+    setStatus("handoff.ready");
+  } catch {
+    setStatus("handoff.error");
+  } finally {
+    installButton.removeAttribute("disabled");
+  }
 });
 
 copyButton?.addEventListener("click", async () => {
