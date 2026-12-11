@@ -3,163 +3,408 @@
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Supabase](https://img.shields.io/badge/backend-Supabase-3ECF8E?logo=supabase&logoColor=white)](https://supabase.com)
-[![Deploy: Vercel](https://img.shields.io/badge/deploy-Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com)
-[![Status: prototype](https://img.shields.io/badge/status-prototype-orange.svg)](#status)
+[![Hackathon: 3rd place](https://img.shields.io/badge/Supabase%20Builder%20Day%20Santiago-3rd%20place-red.svg)](#hackathon-result)
+[![Status: prototype](https://img.shields.io/badge/status-functional%20prototype-orange.svg)](#project-status)
 
-> **Local-first installer for AI agent environments with Supabase, audited skills/MCPs, actionable handoffs, and self-healing** — built in turbo mode for Supabase Builder Day.
+> **A local-first installer and control plane for AI-agent workspaces — with spec-driven setup, audited skills/MCPs, real generated handoffs, self-healing diagnostics, and Supabase-backed metrics.**
 
-`all-for-one` installs and configures AI-agent workspaces with a minimal number of questions: it detects your stack, generates a spec and an install plan, audits skills/MCPs before installing them, produces a project-specific `AGENTS.md`, and keeps everything observable through a dependency-free CLI, a doctor/self-healing layer, and a Supabase backend for opt-in telemetry and metrics.
+`all-for-one` turns a repository into an environment that coding agents can operate safely and consistently. It detects the project context, generates an install spec and plan, audits agent tooling before installing it, produces project-specific operating instructions, and exposes a minimal web experience for generating actionable install handoffs.
 
-## Status
+## Hackathon result
 
-This is a **hackathon prototype**. It is functional and security-conscious by design, but several integrations are intentionally skeletons:
+**Third place — Supabase Builder Day Santiago.**
 
-- `benchmark` runs in **mock mode** by default — deterministic and offline. The `--live` flag exists but real provider calls are not wired yet; it degrades gracefully back to mock results.
-- Telemetry never leaves the machine: opt-in events are appended to a local JSONL outbox shaped like the Supabase tables, ready for a future sync job.
-- The landing metrics view renders static/demo values; live `public_metrics` wiring is on the roadmap.
+This repository preserves the functional hackathon prototype with a post-event emergency privacy fix and a jury-ready English README. The product was designed and built under a strict timebox with one non-negotiable backend requirement: **Supabase**.
 
-## Features
+## Project status
 
-- **Artemisa-style installer** — six simple questions (target, autonomy mode, telemetry, providers, skills/MCPs, Procede policy); everything inferable is auto-detected (stack, package manager, framework, git remote, MCPs, skills).
-- **Spec Driven Development** — `core` builds a spec from answers + detection, generates an ordered install plan, plans atomic subagent tasks, and emits a tailored `AGENTS.md` for the target project.
-- **Audited skill/MCP installs** — registry pipeline (search → shortlist → security audit → install → verify). Nothing is installed without a `clean` verdict; offline by default (`--online` opts in to network access).
-- **Hermes layer** — environment doctor (commands, listening ports, processes, logs, memory, disk), conservative self-healing advice, curated model catalog, and model ranking.
-- **Procede gate** — administrative steps in the install plan are flagged and blocked until the literal keyword `Procede` is typed (`-y` never unlocks them; `--procede` does, deliberately).
-- **Privacy-first telemetry** — strictly opt-in, no secrets, payload sanitization, pseudonymized data, written to a local outbox — never to the network.
-- **Minimal web** — static landing (no build step, no framework) with black/white theme toggle, ES/EN i18n, Chile-accent palette, island animation, and a minimalist metrics view.
+This is a **functional prototype**, not a production-hardened platform yet.
+
+What is real today:
+
+- The CLI installer, planner, doctor, benchmark, and handoff commands run locally.
+- The web handoff button calls the live Supabase Edge Function and renders the generated Markdown returned by the backend.
+- The Edge Function records privacy-minimal install metadata through a service-role-only RPC.
+- Supabase schema, RLS policies, and aggregate metrics views are defined in migrations.
+- The smoke suite passes without external dependencies.
+
+Intentional prototype boundaries:
+
+- Model benchmarking is deterministic **mock mode** by default; live provider adapters are planned but not wired.
+- CLI telemetry is written to a local JSONL outbox and does not sync automatically yet.
+- The metrics page uses demo data until the public metrics pipeline is exposed through a backend endpoint.
+- Skill/MCP registry installation is offline-safe by default and only performs network access with `--online`.
+- The public handoff endpoint is anonymous by design; production use should add rate limiting and abuse controls.
+
+## Why it exists
+
+AI agents are increasingly capable, but every repository configures them differently. That creates four recurring problems:
+
+1. **Unsafe setup** — skills, MCP servers, prompts, and provider configuration are often installed without security review.
+2. **Context loss** — each new agent session rediscovers the same project rules and operational constraints.
+3. **Configuration leakage** — generated instructions can accidentally include personal paths, machine-specific state, secrets, or operator bias.
+4. **No feedback loop** — teams lack privacy-preserving metrics about installs, model behavior, and tooling quality.
+
+`all-for-one` addresses those problems with a small, inspectable system rather than a heavyweight platform.
+
+## Core features
+
+### 1. Artemisa-style installer
+
+The installer asks at most six simple questions and infers everything else:
+
+- target: `cli`, `web`, `ai_app`, `provider`, or `gem`
+- autonomy mode: `normal`, `turbo`, or `autonomous`
+- telemetry opt-in
+- AI providers
+- whether to install recommended skills/MCPs
+- whether to enforce the explicit `Procede` gate for administrative actions
+
+Auto-detected context includes stack, manifests, package manager, framework, git remote, installed skills, MCP configuration presence, and available test tooling.
+
+### 2. Spec-driven execution
+
+The core package merges user answers with detected context into a spec, then derives:
+
+- an ordered install plan
+- atomic implementation tasks suitable for parallel agents
+- a project-specific `AGENTS.md`
+- a handoff brief for the next agent session
+
+This makes agent behavior traceable: **detection → spec → plan → artifacts → verification**.
+
+### 3. Real generated handoffs
+
+The web installer no longer renders a static, operator-specific demo document. It sends a privacy-minimal request to the Supabase Edge Function and displays the Markdown generated by the backend.
+
+The generated handoff is deliberately generic and safe:
+
+- no personal filesystem paths
+- no operator-specific vaults or machine configuration
+- no project credentials or access tokens
+- no hidden hackathon instructions
+- no hardcoded local secrets
+- explicit instructions to detect local context on the machine where the agent runs
+
+### 4. Audited skills and MCPs
+
+The skill/MCP pipeline follows a strict rule:
+
+```text
+search → shortlist → bundle → security audit → install only if CLEAN → verify discovery
+```
+
+The audit scans for, among other things:
+
+- prompt-injection phrases
+- embedded binaries and executable payloads
+- path traversal in bundled files
+- committed tokens, private keys, JWT-shaped secrets, and provider keys
+- exfiltration/tunneling domains
+- pipe-to-shell installation patterns
+- dangerous MCP server commands
+
+Nothing is installed when the verdict is `SUSPICIOUS` or worse.
+
+### 5. Hermes diagnostics and self-healing
+
+The Hermes layer provides conservative operational checks:
+
+- required commands on `PATH`
+- listening ports
+- expected processes
+- recent log errors
+- memory pressure
+- disk pressure
+
+Self-healing is advice-first and non-destructive. Dangerous remedies are blocked rather than executed.
+
+### 6. Model catalog and benchmark ranking
+
+`curated_models.json` contains active model metadata. The benchmark command ranks models using quality, latency, and estimated cost. Mock mode is deterministic and offline, which makes prototype output reproducible; live provider calls are explicitly separated as future work.
+
+### 7. Supabase-backed persistence and metrics
+
+Supabase stores privacy-minimal installation, event, benchmark, skill, and MCP metadata. Tables are RLS-enabled and deny-by-default. The frontend never receives a service-role key.
 
 ## Quickstart
 
-Requirements: **Node.js ≥ 20** and Bash. No dependencies to install — the CLI is dependency-free.
+Requirements:
+
+- **Node.js 20+**
+- Bash
+- Python 3 only if you want to serve the static web app locally
+
+No package installation is required for the CLI: it is dependency-free Node.js.
 
 ```bash
 git clone https://github.com/Axel-DaMage/all-for-one.git
 cd all-for-one
 
-# Interactive installer (asks the 6 questions)
+# Interactive installer
 npm run cli -- install
 
-# Or fully non-interactive
-npm run cli -- install --yes --no-skills
+# Non-interactive safe plan
+npm run cli -- plan --yes
+
+# Generate a local handoff for the current repository
+npm run cli -- handoff
+
+# Run diagnostics
+npm run cli -- doctor
+
+# Run deterministic model benchmark
+npm run cli -- benchmark
 ```
 
-## CLI
-
-Entry point: `packages/cli/bin.js` (exposed as `all-for-one` via `bin`, or `npm run cli --`).
+Serve the web app locally:
 
 ```bash
-all-for-one install     # Interactive installer: questions -> spec -> plan -> apply
-all-for-one plan        # Show the install plan without applying (safe, read-only)
-all-for-one doctor      # Diagnose environment: commands, ports, processes, logs, memory, disk
-all-for-one benchmark   # Rank curated models (mock mode by default, deterministic/offline)
-all-for-one help        # Usage
+npm run web
+# open http://localhost:4173
 ```
 
-Common flags:
+Build the deployable static output:
 
-| Flag | Effect |
+```bash
+npm run build:web
+# writes public/
+```
+
+## CLI reference
+
+Entry point: `packages/cli/bin.js`, also available through `npm run cli --`.
+
+| Command | Purpose |
 | --- | --- |
-| `-y`, `--yes` | Accept defaults, no prompts (never unlocks Procede-gated steps) |
-| `--json` | Machine-readable output |
-| `--target=<t>` | `cli` \| `web` \| `ai_app` \| `provider` \| `gem` |
-| `--autonomy=<m>` | `normal` \| `turbo` \| `autonomous` |
-| `--providers=a,b` | `cognition`, `openai`, `anthropic`, `google`, `custom` |
-| `--telemetry` | Opt in to telemetry (default: off) |
-| `--no-skills` | Skip the skill/MCP install step |
-| `--online` | Allow registry network access for skill installs |
-| `--write-agents` | Write the generated `AGENTS.md` to the target root |
-| `--procede` | Explicitly unlock Procede-gated steps in non-interactive runs |
-| `--ports=1,2` / `--processes=a,b` / `--logs=a,b` / `--commands=a,b` | Doctor check targets |
-| `--emit` | Benchmark output as `model_benchmarks`-compatible rows (JSON) |
-| `--live` / `--iterations=n` | Benchmark mode / iteration count |
+| `all-for-one install` | Interactive installer: questions → spec → plan → apply |
+| `all-for-one plan` | Print the install plan without applying it |
+| `all-for-one handoff` | Generate an actionable Markdown handoff for the current repo |
+| `all-for-one doctor` | Diagnose environment health and suggest conservative remedies |
+| `all-for-one benchmark` | Rank curated models in deterministic mock mode |
+| `all-for-one help` | Show usage |
+
+Useful flags:
+
+| Flag | Meaning |
+| --- | --- |
+| `-y`, `--yes` | Accept defaults and run non-interactively |
+| `--json` | Emit machine-readable output |
+| `--target=<target>` | `cli`, `web`, `ai_app`, `provider`, or `gem` |
+| `--autonomy=<mode>` | `normal`, `turbo`, or `autonomous` |
+| `--providers=a,b` | Provider list such as `anthropic,openai` |
+| `--telemetry` | Opt in to sanitized telemetry output |
+| `--no-skills` | Skip the skill/MCP installation step |
+| `--online` | Allow registry network access for skills |
+| `--write-agents` | Write generated `AGENTS.md` to the repo root |
+| `--procede` | Explicitly unlock approved administrative steps in automation |
+| `--out=<file>` | Write a generated handoff to a file |
+| `--emit` | Emit benchmark rows compatible with `model_benchmarks` |
 
 Examples:
 
 ```bash
 node packages/cli/bin.js plan --yes --json
+node packages/cli/bin.js handoff --target=cli --autonomy=autonomous --out=HANDOFF.md
 node packages/cli/bin.js doctor --ports=5432 --processes=node --json
 node packages/cli/bin.js benchmark --emit
 ```
 
-## Web & deploy
+## Web handoff flow
 
-The web app (`apps/web`) is plain HTML/CSS/JS — no bundler.
+The static landing page includes a single install-handoff action. On click, the browser sends only non-sensitive metadata:
 
-```bash
-npm run web        # serve apps/web on http://localhost:4173 (python3 http.server)
-npm run build:web  # copy apps/web -> public/ (the deploy artifact)
+```json
+{
+  "target": "web",
+  "mode": "turbo",
+  "telemetry_opt_in": false,
+  "locale": "en"
+}
 ```
 
-Vercel deploys are configured in `vercel.json`: `buildCommand` runs `ops/scripts/build-web.sh` and `outputDirectory` is `public/` (which is gitignored and regenerated on each build).
+to:
+
+```text
+POST https://ibfdpfvumlhrgbaayjqi.supabase.co/functions/v1/install-handoff
+```
+
+The Edge Function responds with:
+
+```json
+{
+  "ok": true,
+  "installation_id": "<uuid>",
+  "handoff": "# HANDOFF — all-for-one agent bootstrap\n..."
+}
+```
+
+Security properties of this flow:
+
+- The browser never needs an anon key or service-role key for this endpoint.
+- `verify_jwt` is disabled only for this function because install handoffs are anonymous by design.
+- The service-role key exists only inside the Supabase Edge runtime.
+- Input fields are whitelisted and length-capped; unknown fields are dropped.
+- The database write goes through the `record_install_handoff` RPC, executable only by `service_role`.
+- Errors returned to clients are generic; detailed PostgREST errors stay in server-side logs.
+- The Markdown handoff is generated server-side and contains no personal paths, credentials, tokens, or machine-local configuration.
 
 ## Architecture
 
 ```text
 all-for-one/
   apps/
-    web/                 # Static landing + metrics view (theme toggle, i18n es/en)
+    web/                         # Static landing, i18n, theme toggle, handoff UI, metrics page
   packages/
-    core/                # Spec/planner, target detection, telemetry events,
-                         #   Procede policy, AGENTS.md generator, skill/MCP installer
-    cli/                 # Dependency-free terminal entry point (bin.js)
-    hermes/              # Doctor checks, self-healing advice, curated_models.json,
-                         #   benchmark ranking (mock mode)
+    core/                        # Detection, spec, planner, AGENTS.md/handoff generators,
+                                 # telemetry primitives, skill/MCP audit pipeline
+    cli/                         # Dependency-free Node.js CLI
+    hermes/                      # Doctor, self-healing advice, curated models, benchmark ranking
   supabase/
-    migrations/          # Schema, RLS policies, public_metrics view
-    seed/                # Deterministic demo rows (local/dev only)
-    config.toml          # project_id = "all-for-one"
+    functions/
+      install-handoff/index.ts   # Public anonymous handoff generator + install receiver
+    migrations/                  # Schema, RLS policies, metrics view, handoff RPC
+    seed/                        # Deterministic local/demo seed data
+    config.toml                  # Supabase project configuration
   ops/
-    scripts/             # smoke.sh, build-web.sh
-  .devin/skills/         # Audited project skills (supabase)
+    scripts/                     # smoke.sh and build-web.sh
+  .devin/skills/                 # Audited project skills
 ```
 
-Data flow: **CLI/web → spec → plan → apply** (skills audited, AGENTS.md generated with `.bak` backup, telemetry appended to `.all-for-one/telemetry-outbox.jsonl`). The Supabase backend consumes the same row shapes server-side; `service_role` never reaches the frontend.
+Data flow:
 
-## Supabase
+```text
+Web/CLI input
+  → detected context + spec
+  → install plan / handoff request
+  → generated operating artifacts
+  → privacy-minimal Supabase rows
+  → aggregate metrics and future model intelligence
+```
 
-Remote project: `all-for-one` (`project_ref: ibfdpfvumlhrgbaayjqi`, org `builder-day`, region `sa-east-1`).
+## Supabase schema
+
+Remote project used during the hackathon:
+
+- project: `all-for-one`
+- project ref: `ibfdpfvumlhrgbaayjqi`
+- organization: `builder-day`
+- region: `sa-east-1`
+
+Tables:
+
+| Table | Purpose |
+| --- | --- |
+| `profiles` | Optional 1:1 profile mirror with only a pseudonymized GitHub username |
+| `installations` | One row per install/handoff generation, including target, mode, and opt-in state |
+| `events` | Sanitized audit/telemetry events belonging to an installation |
+| `model_benchmarks` | Anonymous benchmark results with latency, cost estimate, success, and score |
+| `skill_installs` | Skill installation audit verdicts and scope |
+| `mcp_installs` | MCP server configuration metadata per installation |
+
+Security posture:
+
+- RLS is enabled on every exposed table.
+- `anon` access is revoked from user-data tables.
+- Owner-only policies use `(select auth.uid())` rather than deprecated role checks.
+- Installations and events are append-only for authenticated users.
+- Benchmark inserts are backend-only because client-submitted scores would be forgeable.
+- `public_metrics` is a `security_invoker` view and is granted only to authenticated clients.
+- `record_install_handoff` is a pinned-search-path `security definer` RPC executable only by `service_role`.
+
+Local Supabase workflow:
 
 ```bash
 supabase link --project-ref ibfdpfvumlhrgbaayjqi
-supabase db push        # apply migrations
-supabase db reset       # local dev: also runs seed/seed.sql
+supabase db push
+supabase db reset   # local development only; also applies seed data
 ```
 
-**Tables** (all RLS-enabled, deny-by-default, zero `anon` access):
-
-| Table | Contents |
-| --- | --- |
-| `profiles` | Optional 1:1 mirror of `auth.users`; only `github_username` (pseudonymized — no emails, no secrets) |
-| `installations` | One row per install run (`target`, `mode`, `telemetry_opt_in`, `metadata`); owner-only via RLS, append-only |
-| `events` | Telemetry/audit events per installation; reachable only through an owned installation |
-| `model_benchmarks` | Anonymous global benchmark results (`model`, `provider`, `latency_ms`, `score`); readable by authenticated clients, inserts are backend-only |
-| `skill_installs` | Audited skill installs with `verdict` (`clean`/`suspicious`/`malicious`/`rejected`) and `scope` |
-| `mcp_installs` | MCP servers configured per installation (`server`, `transport`, `enabled`) |
-
-**View**: `public_metrics` — aggregate counters (users, installations, telemetry opt-ins, skill/MCP installs, benchmarks, avg latency) with `security_invoker = true`, granted to `authenticated` only.
-
-**Telemetry & privacy**
-
-- Opt-in only (`--telemetry`); default is off.
-- CLI writes Supabase-shaped rows to `.all-for-one/telemetry-outbox.jsonl` — no network, no secrets.
-- Payloads are sanitized and user data is pseudonymized by design.
-
-## Development
+Edge Function deployment:
 
 ```bash
-npm run smoke      # node --check all sources + exercises the CLI (help, plan, install, benchmark, doctor)
-npm run build:web  # verify the static build pipeline
+supabase db push
+supabase functions deploy install-handoff --no-verify-jwt
 ```
 
-Smoke is the entire test strategy — a deliberate hackathon rule. Migrations are plain SQL; the reconcile migration is idempotent and non-destructive.
+## Privacy model
+
+Privacy is a product requirement, not an afterthought:
+
+- Telemetry is opt-in.
+- The CLI writes Supabase-shaped rows to `.all-for-one/telemetry-outbox.jsonl` instead of sending network traffic.
+- Payload sanitization redacts keys matching secret/token/password/credential patterns.
+- The web handoff endpoint accepts only target, mode, opt-in state, user agent, and locale.
+- Generated handoffs instruct receiving agents to detect local paths themselves and keep secrets out of git.
+- `service_role` keys must never appear in frontend code, Markdown output, logs, or commits.
+
+## Frontend
+
+The web app is intentionally simple:
+
+- static HTML/CSS/JS, no framework or bundler
+- black/white inverted theme toggle
+- Spanish/English interface toggle
+- Chile-inspired red/blue accents
+- monospace terminal aesthetic
+- island/ocean animation with reduced-motion support
+- minimalist mock metrics view
+- accessible semantic HTML and visible interaction states
+
+Vercel deployment is configured in `vercel.json`; the build copies `apps/web` into `public/`.
+
+## Verification
+
+The project intentionally uses smoke tests rather than a heavy CI matrix.
+
+```bash
+# Syntax checks plus CLI help/plan/install/benchmark/doctor smoke
+npm run smoke
+
+# Verify the static web build pipeline
+npm run build:web
+
+# Direct browser entrypoint syntax check
+node --check apps/web/app.js
+
+# Optional Edge Function bundle syntax check when Bun is available
+bun build supabase/functions/install-handoff/index.ts --outdir /tmp/afo-edge-build
+```
+
+Current verification performed for the post-hackathon fix:
+
+- `npm run smoke` — passed
+- `node --check apps/web/app.js` — passed
+- `bash ops/scripts/build-web.sh` — passed
+- Edge Function deployed successfully as `install-handoff` version 2
+- Live `POST` to the handoff endpoint returned `ok: true`, an installation UUID, and a generated Markdown handoff
+- Generated handoff validation found no personal paths, Obsidian vault references, Supabase service keys, access tokens, or operator-specific configuration markers
+
+## Repository hygiene
+
+The following must never be committed:
+
+- `.env` or `.env.*`
+- `.devin/mcp_config.local.json`
+- Supabase access tokens, service-role keys, anon keys, or JWTs
+- provider API keys
+- personal vault paths or machine-local state
+- telemetry containing prompts, secrets, or personal data
+
+These paths are already covered by `.gitignore` where applicable.
 
 ## Roadmap
 
-- Live benchmark mode: provider adapters + API keys for real latency/cost measurements.
-- Backend sync job: flush `.all-for-one/telemetry-outbox.jsonl` into `installations`/`events` via `service_role`.
-- Edge function to serve `public_metrics` anonymously to the landing page.
-- Supabase Auth sign-up flow linking `profiles` to installations.
-- Skill/MCP registry install beyond audit-report skeleton; more providers in `curated_models.json`.
+Priority order after the hackathon:
+
+1. Add rate limiting and abuse protection to the anonymous handoff endpoint.
+2. Build the backend sync job for the CLI telemetry outbox.
+3. Add an authenticated or backend-mediated public metrics endpoint.
+4. Implement live provider benchmark adapters with explicit user-supplied keys.
+5. Expand skill/MCP registry coverage and cache verified audit reports.
+6. Add Supabase Auth linking between profiles and installations.
+7. Add provider-specific setup adapters for Cognition, OpenAI, Anthropic, Google, and custom endpoints.
+8. Harden deployment automation and add a minimal CI build/typecheck job.
 
 ## License
 
