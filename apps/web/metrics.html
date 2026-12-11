@@ -171,6 +171,14 @@
           aria-label="all-for-one inicio"
           data-i18n-aria="aria.brand"
         >
+          <span class="chile-flag" aria-hidden="true">
+            <svg viewBox="0 0 30 20" focusable="false">
+              <rect width="30" height="10" fill="#ffffff" />
+              <rect y="10" width="30" height="10" fill="#d52b1e" />
+              <rect width="10" height="10" fill="#0039a6" />
+              <path d="M5 1.8 6.1 5 9.4 5 6.7 6.9 7.7 10 5 8.1 2.3 10 3.3 6.9.6 5 3.9 5Z" fill="#ffffff" />
+            </svg>
+          </span>
           <span class="brand-mark">◆</span> all-for-one
         </a>
         <div class="nav-links">
@@ -215,6 +223,63 @@
         </p>
       </section>
 
+      <section id="signal" class="section container">
+        <div class="section-heading compact">
+          <p class="eyebrow" data-i18n="metrics.eyebrow">
+            métricas minimalistas
+          </p>
+          <h2 data-i18n="metrics.title">Señal sin ruido.</h2>
+          <p data-i18n="metrics.desc">
+            Indicadores del prototipo y ranking de modelos. Valores de
+            demostración, sin telemetría real todavía.
+          </p>
+        </div>
+        <div
+          class="metrics-grid"
+          aria-label="Métricas del prototipo"
+          data-i18n-aria="aria.metricsGrid"
+        >
+          <article class="metric">
+            <span class="metric-value" data-value="128">0</span
+            ><span class="metric-label" data-i18n="metric.installs"
+              >instalaciones</span
+            >
+          </article>
+          <article class="metric">
+            <span class="metric-value" data-value="42">0</span
+            ><span class="metric-label" data-i18n="metric.skills"
+              >skills auditadas</span
+            >
+          </article>
+          <article class="metric">
+            <span class="metric-value" data-value="17">0</span
+            ><span class="metric-label" data-i18n="metric.mcps"
+              >MCPs activos</span
+            >
+          </article>
+          <article class="metric">
+            <span class="metric-value" data-value="820">0</span
+            ><span class="metric-label" data-i18n="metric.latency"
+              >latencia mediana (ms)</span
+            >
+          </article>
+        </div>
+        <div class="card chart-card">
+          <div
+            class="chart"
+            role="img"
+            aria-label="Gráfico minimalista de latencia por modelo"
+            data-i18n-aria="aria.chart"
+          >
+            <span style="--h: 42%"></span><span style="--h: 68%"></span
+            ><span style="--h: 55%"></span><span style="--h: 82%"></span
+            ><span style="--h: 61%"></span>
+          </div>
+          <p data-i18n="chart.caption">
+            Model ranking: low → medium → high → max lightning.
+          </p>
+        </div>
+      </section>
 
       <section id="tokens" class="section container">
         <div class="section-heading compact">

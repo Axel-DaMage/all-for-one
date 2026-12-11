@@ -146,6 +146,7 @@ const HANDOFF = {
 };
 
 const root = document.documentElement;
+root.classList.add("js");
 const toggle = document.querySelector("#theme-toggle");
 const savedTheme = localStorage.getItem("afo-theme");
 
@@ -375,6 +376,7 @@ const applyLang = (lang) => {
 
 langToggle?.addEventListener("click", () => {
   applyLang(currentLang === "es" ? "en" : "es");
+  typeTerminal();
 });
 
 applyLang(currentLang);
@@ -459,4 +461,103 @@ if ("IntersectionObserver" in window) {
   metrics.forEach((metric) => observer.observe(metric));
 } else {
   metrics.forEach(animateMetric);
+}
+
+/* --- Hero terminal typing effect -------------------------------------
+   Uses the rendered i18n text as the single source of truth: applyLang()
+   always writes the full string first, then typeTerminal() replays it.
+   The .terminal-card wrapper is role="img" with an aria-label, so the
+   animated text stays presentational for assistive tech. */
+const terminalCode = document.querySelector('[data-i18n="hero.terminal"]');
+const terminalPre = terminalCode?.closest("pre");
+const terminalCaret = document.createElement("span");
+terminalCaret.className = "typing-caret";
+terminalCaret.setAttribute("aria-hidden", "true");
+terminalCaret.textContent = "▌";
+
+let typingTimer = null;
+let caretTimer = null;
+
+const blinkCaret = () => {
+  if (reduceMotion || caretTimer) return;
+  caretTimer = setInterval(() => {
+    terminalCaret.style.visibility =
+      terminalCaret.style.visibility === "hidden" ? "visible" : "hidden";
+  }, 530);
+};
+
+const typeTerminal = () => {
+  if (!terminalCode) return;
+  if (typingTimer) {
+    clearTimeout(typingTimer);
+    typingTimer = null;
+  }
+  if (caretTimer) {
+    clearInterval(caretTimer);
+    caretTimer = null;
+  }
+  terminalCaret.style.visibility = "visible";
+  terminalCaret.remove();
+  const text = terminalCode.textContent;
+
+  if (reduceMotion) {
+    terminalCode.textContent = text;
+    terminalCode.appendChild(terminalCaret);
+    return;
+  }
+
+  // Lock the block height so the terminal does not collapse while typing.
+  if (terminalPre && !terminalPre.style.minHeight) {
+    terminalPre.style.minHeight = `${terminalPre.offsetHeight}px`;
+  }
+
+  terminalCode.textContent = "";
+  let index = 0;
+  const step = () => {
+    index += 1;
+    terminalCode.textContent = text.slice(0, index);
+    terminalCode.appendChild(terminalCaret);
+    if (index < text.length) {
+      typingTimer = setTimeout(step, text.charAt(index - 1) === "\n" ? 260 : 24);
+    } else {
+      typingTimer = null;
+      blinkCaret();
+    }
+  };
+  typingTimer = setTimeout(step, 300);
+};
+
+typeTerminal();
+
+/* --- Reveal on scroll -------------------------------------------------
+   Progressive enhancement: elements keep .reveal and get .is-visible when
+   they enter the viewport. Works without CSS; a stylesheet can animate the
+   transition later. Reduced motion (or no IO support) shows everything. */
+const revealTargets = document.querySelectorAll(
+  ".section-heading, .card, .metric",
+);
+revealTargets.forEach((el) => el.classList.add("reveal"));
+
+if ("IntersectionObserver" in window && !reduceMotion) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+  );
+  revealTargets.forEach((el) => {
+    const siblings = el.parentElement ? el.parentElement.children : [el];
+    const index = Math.max(
+      Array.prototype.indexOf.call(siblings, el),
+      0,
+    );
+    el.style.transitionDelay = `${index * 60}ms`;
+    revealObserver.observe(el);
+  });
+} else {
+  revealTargets.forEach((el) => el.classList.add("is-visible"));
 }
