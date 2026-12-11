@@ -823,15 +823,15 @@ select {
 }
 /* --- Moderate scroll reveal + terminal caret (JS-enhanced only) --- */
 .js .reveal {
+  opacity: 0;
   transform: translateY(18px);
-  visibility: hidden;
+  transition:
+    opacity 420ms ease-out,
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .js .reveal.is-visible {
+  opacity: 1;
   transform: translateY(0);
-  visibility: visible;
-  transition:
-    transform 520ms steps(8),
-    visibility 0ms;
 }
 .typing-caret {
   color: var(--red);
