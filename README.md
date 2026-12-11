@@ -6,7 +6,7 @@
 [![Deploy: Vercel](https://img.shields.io/badge/deploy-Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com)
 [![Status: prototype](https://img.shields.io/badge/status-prototype-orange.svg)](#status)
 
-> **Local-first installer and control plane for AI agent environments** — built in turbo mode for Supabase Builder Day.
+> **Local-first installer for AI agent environments with Supabase, audited skills/MCPs, actionable handoffs, and self-healing** — built in turbo mode for Supabase Builder Day.
 
 `all-for-one` installs and configures AI-agent workspaces with a minimal number of questions: it detects your stack, generates a spec and an install plan, audits skills/MCPs before installing them, produces a project-specific `AGENTS.md`, and keeps everything observable through a dependency-free CLI, a doctor/self-healing layer, and a Supabase backend for opt-in telemetry and metrics.
 

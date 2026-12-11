@@ -162,7 +162,7 @@ toggle?.addEventListener("click", () => {
 const I18N = {
   es: {
     "meta.description":
-      "all-for-one: installer local-first para entornos de agentes IA con Supabase, skills, MCPs y self-healing.",
+      "all-for-one: instala y configura entornos de agentes IA en minutos, con Supabase, auditoría de skills/MCPs, handoffs accionables y self-healing local-first.",
     "skip.link": "Saltar al contenido",
     "aria.nav": "Principal",
     "aria.brand": "all-for-one inicio",
@@ -179,7 +179,7 @@ const I18N = {
     "hero.title": "Automatiza el futuro",
     "hero.eyebrow": "local-first · supabase · agent infrastructure",
     "hero.copy":
-      "Un installer y control plane para dejar cualquier CLI, app de IA, Gem, web o provider custom listo para trabajar con agentes autónomos.",
+      "Instala y configura cualquier CLI, app de IA, Gem, web o provider custom en minutos: auditoría de skills/MCPs, handoffs accionables, Supabase y self-healing local-first.",
     "hero.cta": "Instalar",
     "hero.terminal":
       "$ npx all-for-one install\n→ target: auto\n→ mode: turbo\n→ telemetry: opt-in\n→ providers: auto\n✓ skills auditadas\n✓ MCPs configurados\n✓ AGENTS.md generado",
@@ -246,7 +246,7 @@ const I18N = {
   },
   en: {
     "meta.description":
-      "all-for-one: local-first installer for AI agent environments with Supabase, skills, MCPs and self-healing.",
+      "all-for-one: install and configure AI agent environments in minutes with Supabase, audited skills/MCPs, actionable handoffs, and local-first self-healing.",
     "skip.link": "Skip to content",
     "aria.nav": "Main",
     "aria.brand": "all-for-one home",
@@ -263,7 +263,7 @@ const I18N = {
     "hero.title": "Automate the future",
     "hero.eyebrow": "local-first · supabase · agent infrastructure",
     "hero.copy":
-      "An installer and control plane to get any CLI, AI app, Gem, web or custom provider ready to work with autonomous agents.",
+      "Install and configure any CLI, AI app, Gem, web or custom provider in minutes: audited skills/MCPs, actionable handoffs, Supabase, and local-first self-healing.",
     "hero.cta": "Install",
     "hero.terminal":
       "$ npx all-for-one install\n→ target: auto\n→ mode: turbo\n→ telemetry: opt-in\n→ providers: auto\n✓ skills audited\n✓ MCPs configured\n✓ AGENTS.md generated",

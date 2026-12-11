@@ -1,7 +1,7 @@
 {
   "name": "all-for-one",
   "version": "0.1.0",
-  "description": "Local-first installer and control plane for AI agent environments",
+  "description": "Local-first installer for AI agent environments with Supabase, audited skills/MCPs, actionable handoffs, and self-healing",
   "license": "GPL-3.0-only",
   "type": "module",
   "private": true,
